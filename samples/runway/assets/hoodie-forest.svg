@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1220" viewBox="0 0 800 1220">
+<path d="M400 40 C400 10 440 12 440 42 C440 66 400 70 400 100 L400 150" fill="none" stroke="#9a9a9a" stroke-width="9"/>
+<path d="M270 196 L400 148 L530 196" fill="none" stroke="#6b4328" stroke-width="22" stroke-linecap="round"/>
+<g fill="#241719" stroke="#0b0809" stroke-width="5" stroke-linejoin="round">
+<path d="M262 262 L150 322 C96 480 60 760 52 1000 L158 1012 L214 640 Z"/><path d="M538 262 L650 322 C704 480 740 760 748 1000 L642 1012 L586 640 Z"/>
+<path d="M262 262 C320 240 480 240 538 262 L598 360 L586 1100 L214 1100 L202 360 Z"/>
+<path d="M262 268 C250 170 330 150 400 150 C470 150 550 170 538 268 C500 350 440 372 400 372 C360 372 300 350 262 268 Z"/>
+<path d="M290 860 L510 860 L548 1020 L252 1020 Z"/><path d="M214 1094 L586 1094 L580 1160 L220 1160 Z"/>
+<path d="M52 996 L158 1008 L152 1062 L58 1052 Z"/><path d="M748 996 L642 1008 L648 1062 L742 1052 Z"/></g>
+<path d="M300 268 C330 232 470 232 500 268 C470 322 430 340 400 340 C370 340 330 322 300 268 Z" fill="#100a0b"/>
+<text x="400" y="640" font-family="Impact, sans-serif" font-size="150" text-anchor="middle" fill="#f5f0e8" letter-spacing="6">FWS</text>
+<text x="400" y="700" font-family="Georgia, serif" font-size="34" text-anchor="middle" fill="#cc2a1e" letter-spacing="10">STUDIO</text></svg>

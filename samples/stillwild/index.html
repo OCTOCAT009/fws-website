@@ -354,7 +354,7 @@ header.chrome{mix-blend-mode:normal;align-items:center}
 
 <div id="intro">
   <div class="fallback"></div>
-  <video id="film" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260922_195107_ed3f055a-3a13-4a71-b743-e10310454246.mp4" muted playsinline autoplay preload="auto" disablepictureinpicture></video>
+  <video id="film" src="assets/intro.mp4" muted playsinline autoplay preload="auto" disablepictureinpicture></video>
   <div class="veil"></div>
   <button class="skip" id="skip">Skip</button>
 </div>
@@ -372,7 +372,7 @@ header.chrome{mix-blend-mode:normal;align-items:center}
 (function () {
   "use strict";
 
-  var CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/";
+  var CDN = "assets/";
   var AVATAR = "hf_20260922_194417_a455843c-d8db-461c-8ef6-74a325d2472c";
 
   /* id, title, place, note, tall */
@@ -566,7 +566,7 @@ header.chrome{mix-blend-mode:normal;align-items:center}
     litImg.alt = shot.title;
     var full = new Image();
     full.onload = function () { if (mine === token) litImg.src = full.src; };
-    full.src = CDN + shot.id + ".png";
+    full.src = CDN + shot.id + ".webp";
     $("litTitle").textContent = shot.title;
     $("litWhere").textContent = shot.place;
     $("litNote").textContent = shot.note;
@@ -660,32 +660,17 @@ header.chrome{mix-blend-mode:normal;align-items:center}
     if (loaded >= TOTAL) setTimeout(endSplash, Math.max(0, 1150 - (performance.now() - born)));
   }
 
-  /* decode each still once, shrink it, and share the blob between sphere and grid */
-  function shrink(url, max, done) {
-    var probe = new Image();
-    probe.crossOrigin = "anonymous";
-    probe.onload = function () {
-      if (probe.naturalWidth <= max) return done(url);
-      try {
-        var cv = document.createElement("canvas");
-        cv.width = max; cv.height = Math.round(probe.naturalHeight * max / probe.naturalWidth);
-        cv.getContext("2d").drawImage(probe, 0, 0, cv.width, cv.height);
-        cv.toBlob(function (b) { done(b ? URL.createObjectURL(b) : url); }, "image/webp", .88);
-      } catch (err) { done(url); }
-    };
-    probe.onerror = function () { done(url); };
-    probe.src = url;
-  }
-  var decodeMax = innerWidth <= 380 ? 420 : innerWidth <= 640 ? 520 : innerWidth <= 900 ? 640 : 760;
+  /* thumbnails are saved at display size */
+  function load(url, done) { done(url); }
   SHOTS.forEach(function (shot, i) {
-    shrink(CDN + shot.id + "_min.webp", decodeMax, function (src) {
+    load(CDN + shot.id + "_min.webp", function (src) {
       var c = cards[i];
       c.img.onload = c.img.onerror = function () { c.img.classList.add("in"); c.img.onload = c.img.onerror = null; progressed(); };
       c.img.src = src;
       c.fig.querySelector("img").src = src;
     });
   });
-  shrink(CDN + AVATAR + "_min.webp", 160, function (src) { $("avatar").src = src; });
+  load(CDN + AVATAR + "_min.webp", function (src) { $("avatar").src = src; });
 
   function filmReport() { if (!filmReported) { filmReported = true; progressed(); } }
   film.muted = true; film.defaultMuted = true; film.playsInline = true;

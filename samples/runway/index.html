@@ -7,7 +7,7 @@
 <title>Try the Look — FWS Runway · A Forth Worth Studios concept</title>
 <meta name="description" content="Six looks, styled head to toe. A shoppable runway concept designed and built by Forth Worth Studios.">
 <link rel="icon" type="image/png" href="../../favicon.png">
-<link rel="preload" as="image" href="https://reel-ref-try-the-look.vercel.app/assets/model-1-640.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/model-1-640.webp" fetchpriority="high">
 <style>
 @font-face{font-family:'Big Shoulders Display';font-weight:900;font-display:swap;src:url('../../fonts/BigShouldersDisplay-900-normal-latin.woff2') format('woff2')}
 @font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url('../../fonts/Barlow-400-normal-latin.woff2') format('woff2')}
@@ -350,7 +350,7 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
 <script>
 (function () {
 "use strict";
-var A = "https://reel-ref-try-the-look.vercel.app/assets/";
+var A = "assets/";
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
@@ -363,14 +363,14 @@ var phone = matchMedia("(max-width: 749px)");
 var SHOE = ["40","41","42","43","44","45","46"], TOP = ["S","L","M","XL"];
 function run(first) { return SHOE.map(function (_, i) { return first + i * 32768; }); }
 var P = {
-  court: {name:"Court 12 Low", type:"FWS Studio", price:149, img:"source-tatum-5-orbit-copy", h:400, sizes:SHOE, ids:run(57015167025457)},
+  court: {name:"Court 12 Low", type:"FWS Studio", price:149, img:"shoe-court", ext:".svg", h:400, sizes:SHOE, ids:run(57015167025457)},
   tee:   {name:"Reign Tee", type:"FWS Studio", price:199, img:"source-tshirt", h:563, sizes:TOP, ids:[56835911582001,56835911614769,56835911647537,56835911680305]},
   crew:  {name:"Sand Crew", type:"FWS Studio", price:199, img:"source-sweatshirt", h:581, sizes:TOP, ids:[56835806396721,56835806429489,56835806462257,56835806495025]},
-  orbit: {name:"Orbit 5 Mid", type:"FWS Studio", price:149, img:"source-tatum-5-orbit", h:400, sizes:SHOE, ids:run(57015166730545)},
+  orbit: {name:"Orbit 5 Mid", type:"FWS Studio", price:149, img:"shoe-orbit", ext:".svg", h:400, sizes:SHOE, ids:run(57015166730545)},
   star:  {name:"Star Hoodie", type:"FWS Studio", price:199, img:"source-hoodie-black", h:536, sizes:TOP, ids:[56836251681073,56836251713841,56836251746609,56836251779377]},
-  verdo: {name:"Verdo Hoodie", type:"FWS Studio", price:199, img:"source-sweatshirt-plus", h:610, sizes:TOP, ids:[56836143743281,56836143776049,56836143808817,56836143841585]},
+  verdo: {name:"Forest Hoodie", type:"FWS Studio", price:199, img:"hoodie-forest", ext:".svg", h:610, sizes:TOP, ids:[56836143743281,56836143776049,56836143808817,56836143841585]},
   ash:   {name:"Heather Hoodie", type:"FWS Studio", price:199, img:"source-hoodie", h:555, sizes:TOP, ids:[56836002185521,56836002218289,56836002251057,56836002283825]},
-  glide: {name:"Glide 5 Black", type:"FWS Studio", price:149, img:"source-air-jordan-12-retro-copy", h:400, sizes:SHOE, ids:run(57015176364337)}
+  glide: {name:"Glide 5 Black", type:"FWS Studio", price:149, img:"shoe-glide", ext:".svg", h:400, sizes:SHOE, ids:run(57015176364337)}
 };
 var LOOKS = [
   {name:"The City Edit", m:1, o:1, items:["court","tee","crew"], pins:[[47,27],[48,58],[45,96]]},
@@ -398,7 +398,7 @@ function renderBag() {
     var it = BY_ID[e.id], row = document.createElement("div");
     total += it.p.price * e.quantity; count += e.quantity;
     row.className = "bag-row";
-    row.innerHTML = '<img src="' + A + it.p.img + '.webp" alt="' + it.p.name + '"><div><h3>' + it.p.name + "</h3><p>Size " + it.size + " · Quantity " + e.quantity + " · " + money(it.p.price) +
+    row.innerHTML = '<img src="' + A + it.p.img + (it.p.ext || ".webp") + '" alt="' + it.p.name + '"><div><h3>' + it.p.name + "</h3><p>Size " + it.size + " · Quantity " + e.quantity + " · " + money(it.p.price) +
       '</p></div><button aria-label="Remove ' + it.p.name + '">×</button>';
     $("button", row).onclick = function () { bag.splice(i, 1); save(); renderBag(); };
     box.appendChild(row);
@@ -449,7 +449,7 @@ function pins(l) {
   }).join("") + "</div>";
 }
 function card(l, li, k, n) {
-  var p = P[k], pid = "Picker-" + li + "-" + n, img = A + p.img + ".webp";
+  var p = P[k], pid = "Picker-" + li + "-" + n, img = A + p.img + (p.ext || ".webp");
   return '<li class="rw__item" data-rw-card="' + n + '" style="--i:' + n + '" data-title="' + p.name + '">' +
     (l.tag === n - 1 ? '<span class="rw__tag"><span class="rw__tag-text">New</span></span>' : "") +
     '<span class="rw__media" aria-hidden="true"><img loading="lazy" decoding="async" alt="" width="400" height="' + p.h + '" src="' + img + '"><span class="rw__num">' + n + "</span></span>" +

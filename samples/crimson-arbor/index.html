@@ -188,7 +188,7 @@ h1 em{font-style:normal;color:var(--red)}
     p.vx = 0; p.vy = 0; return p;
   }
   function resize() {
-    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
+    dpr = Math.min(devicePixelRatio || 1, 1.25); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
     var n = Math.max(30, Math.min(80, Math.round(W * H / 18000)));
     while (petals.length < n) petals.push(spawn({}, true));
     petals.length = n; petals.sort(function (a, b) { return a.z - b.z; });
@@ -413,7 +413,7 @@ const finish = new ShaderPass({
 composer.addPass(finish);
 
 function resize() {
-  const w = host.clientWidth, h = host.clientHeight, dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75) * quality;
+  const w = host.clientWidth, h = host.clientHeight, dpr = Math.min(devicePixelRatio || 1, small ? 1.4 : 1.5) * quality;
   renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
   composer.setPixelRatio(dpr); composer.setSize(w, h);
   camera.aspect = w / h; camera.updateProjectionMatrix();
@@ -447,7 +447,7 @@ function draw(now) {
   finish.uniforms.split.value = .0016 + burst * .003;
   composer.render();
   /* weaker graphics chips: step the render resolution down until it runs smoothly */
-  if (!still && frames > 20) { slow += dt > .028 ? 1 : -1; slow = Math.max(0, slow); if (slow > 24 && quality > .5) { quality -= .14; slow = 0; resize(); } }
+  if (!still && frames > 20) { slow += dt > .021 ? 1 : -1; slow = Math.max(0, slow); if (slow > 14 && quality > .6) { quality -= .14; slow = 0; resize(); } }
   if (++frames === 2) S.show();
   if (!still) requestAnimationFrame(draw);
 }

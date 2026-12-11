@@ -205,8 +205,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pad = n => String(n).padStart(2, "0");
 
 /* ── the campaigns ── */
-const U = "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261210_";
-const photo = id => U + id + ".png&w=1400&q=85";
+const photo = id => "assets/" + id.slice(0, 15) + ".webp";
 const C = (brand, title, head, layout, color, ink, fy, role, channels, year, stats, text, img, dot) =>
   ({ brand, title, head: head.split("/"), layout, color, ink, fy, role, channels, year, stats, text, img: photo(img), dot: dot || (color === "#f5f0e8" || color === "#e8e2da" ? "#cc2a1e" : color) });   /* pale cards get a red dot so it shows in light mode */
 const DATA = [

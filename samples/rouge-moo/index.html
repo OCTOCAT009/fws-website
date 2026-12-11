@@ -198,7 +198,7 @@ const FLAVOURS = [
   { name: "Chocolate", band: "#4a2018", cloud: "#6a2d1f", side: "#1d1210", art: "094759_82cf29f3-9ae8-48cb-9d17-e69dba82eb0d" },
   { name: "Barista", band: "#0b0809", cloud: "#8f1d14", side: "#f1c4b8", art: "094802_a4a8a4cd-fe3a-45f3-8aaa-7923dd61e3d8" }
 ];
-const artURL = id => "https://images.higgs.ai/?default=1&output=webp&url=" + encodeURIComponent("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261128_" + id + ".png") + "&w=2048&q=90";
+const artURL = id => "assets/" + id.slice(0, 15) + ".webp";
 
 /* ── the wheel ── */
 const wheel = $(".wheel"), steps = [];
@@ -216,7 +216,7 @@ FLAVOURS.forEach(f => { new Image().src = artURL(f.art); });
 const holder = $(".mainCanvas");
 const size = W >= 650 ? Math.max(650, Math.min(900, W / 2)) : .9 * W, margin = (H - size) / 2;
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.setSize(size, size);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 holder.insertBefore(renderer.domElement, holder.firstChild);
@@ -311,12 +311,17 @@ stripes.wrapT = THREE.RepeatWrapping; stripes.repeat.y = 3;
 const straw = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, 18, 24), new THREE.MeshStandardMaterial({ map: stripes, roughness: .45 }));
 straw.position.y = 6; tilt.add(straw); tilt.visible = false;
 const open = { p: 0 };
+let drawn = "", onScreen = true;
+new IntersectionObserver(e => { onScreen = e[e.length - 1].isIntersecting; drawn = ""; }).observe(renderer.domElement);
 gsap.ticker.add(() => {
   const p = open.p;
   cap.position.y = 1.2 + 9 * p; cap.rotation.y = 1.2 * Math.PI * p;
   capMat.opacity = Math.max(0, Math.min(1, 1 - 1.6 * p)); cap.visible = capMat.opacity >= .01;
   tilt.visible = p > .02; tilt.scale.y = Math.max(.001, p);
-  renderer.render(scene, camera);
+  if (!onScreen) return;
+  const pose = [group, groupMouse, carton].map(o => [o.position, o.rotation, o.scale].map(v => v.x.toFixed(3) + "," + v.y.toFixed(3) + "," + v.z.toFixed(3))).join()
+    + p.toFixed(3) + labelMat.map.id + sideMat.map.id + capMat.color.getHex() + ringMat.color.getHex() + camera.position.z;
+  if (pose !== drawn) { drawn = pose; renderer.render(scene, camera); }
 });
 
 /* ── flavour switching ── */
