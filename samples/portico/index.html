@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portico · Drawn in light, a Forth Worth Studios concept</title>
+<meta name="description" content="A particle-built architecture studio site. Designed and built by Forth Worth Studios.">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<style>
+@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url("../../fonts/BigShouldersDisplay-900-normal-latin.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:300;font-display:swap;src:url("../../fonts/Barlow-300-normal-latin.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url("../../fonts/Barlow-400-normal-latin.woff2") format("woff2")}
+:root{--bg:#0b0809;--head:#060405;--text:#f5f0e8;--muted:#b3a8a2;--red:#cc2a1e;--disp:"Big Shoulders Display",Impact,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;border:0 solid}
+ul{list-style:none}
+a{color:inherit;text-decoration:none;cursor:none}
+button{font:inherit;color:inherit;background:none;cursor:none}
+body{background:var(--bg);color:var(--text);font:300 16px/1.5 "Barlow",system-ui,sans-serif;cursor:none;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a:focus-visible,button:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+@media (max-width:1023px),(hover:none){body,a,button{cursor:auto}a,button{cursor:pointer}}
+canvas.gl{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1}
+.container{width:100%;margin:0 auto;padding:0 1rem}
+@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}
+.text-outline{color:transparent;-webkit-text-stroke:1px var(--text)}
+@media (min-width:1024px){.text-outline{-webkit-text-stroke-width:2px}}
+.title{font:900 50px/1 var(--disp);text-transform:uppercase;margin-bottom:1rem}
+@media (min-width:768px){.title{font-size:84px}}@media (min-width:1280px){.title{font-size:112px}}
+.subtitle{font-size:1.25rem;line-height:1.3;color:#dcd2cb}
+@media (min-width:1024px){.subtitle{font-size:1.5rem}}
+.subtitle strong{font-weight:400;color:var(--text);border-bottom:1px solid var(--red)}
+
+#main-header{position:fixed;top:0;left:0;right:0;z-index:40;background:var(--head);padding:.75rem 0;opacity:0;border-bottom:1px solid rgba(204,42,30,.45)}
+#main-header nav{display:flex;justify-content:space-between;align-items:center;padding:0 1rem}
+.logo{display:inline-flex;align-items:center;min-height:28px;gap:.08em;font:900 28px/1 var(--disp);letter-spacing:.12em}
+.logo i{display:inline-block;width:.72em;height:.72em;border-radius:50%;background:var(--red)}
+.nav-list{display:flex;align-items:center;gap:1.4rem;font-size:18px;font-weight:400}
+.nav-list>li>a{display:inline-flex;align-items:center;gap:.45rem;min-height:28px;white-space:nowrap}
+.fws img{height:12px;width:auto;filter:brightness(0) invert(1)}
+@media (max-width:600px){.nav-list{gap:1rem;font-size:15px}.fws span{display:none}}
+.has-dropdown{position:relative}
+.burger{width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+.burger svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.dropdown{position:absolute;top:100%;right:0;width:max-content;display:flex;flex-direction:column;text-align:right;padding:1.5rem 0 .5rem;opacity:0;visibility:hidden}
+.dropdown li{transition:padding-right .15s cubic-bezier(.4,0,.2,1)}.dropdown li:hover{padding-right:1rem}
+.dropdown a{display:block;padding:1rem 0}
+.dropdown .close{display:none}
+@media (max-width:1023px){
+  .has-dropdown{position:static}
+  .dropdown{position:fixed;top:100%;left:0;right:0;width:auto;height:100vh;padding-right:1rem;background:rgba(6,4,5,.92)}
+  .dropdown .close{display:block;margin-top:2.5rem;text-decoration:underline}
+}
+
+#loader{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;font-size:20px;letter-spacing:4px}
+#loader h3{font-weight:300;font-size:20px;margin-right:.5rem}
+#cursor{position:fixed;top:-40px;left:-40px;z-index:100;width:16px;aspect-ratio:1;border-radius:50%;background:#fff;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:difference;display:none}
+@media (min-width:1024px) and (hover:hover){#cursor{display:block}}
+
+#content{opacity:0}
+#home{min-height:100vh;display:flex;align-items:flex-end;padding:5rem 0 4rem}
+#home .container{max-width:none;padding:0 1rem}
+@media (min-width:1024px){#home{padding:0 0 9vh;margin-bottom:50vh}}
+#main-title{font-weight:900;white-space:nowrap;line-height:.9;margin-bottom:.12em;letter-spacing:.005em;font-size:var(--fit,80px);opacity:0}
+#main-title .ln{overflow:hidden;padding:.03em 0}#main-title .wd{display:inline-block}
+#main-title .red{color:var(--red)}
+#main-description{max-width:560px;line-height:1.35;opacity:0}
+@media (min-width:1920px){#main-description{font-size:2rem;max-width:760px}}
+#craft{min-height:100vh;padding:6rem 0;display:flex;flex-direction:column;justify-content:center}
+@media (min-width:1024px){#craft{padding:7rem 0;margin-bottom:50vh}}
+.ov{overflow:hidden}
+.strip{display:flex;white-space:nowrap;width:max-content}
+.marquee{font:900 66px/1.05 var(--disp);text-transform:uppercase;margin-bottom:16rem}
+.marquee span{margin-right:2rem;padding:0 .04em}
+@media (min-width:768px){.marquee{font-size:112px}.marquee span{margin-right:2.5rem}}
+@media (min-width:1280px){.marquee{font-size:160px;margin-bottom:22rem}.marquee span{margin-right:5rem}}
+.cols{display:grid;gap:2.5rem}
+@media (min-width:768px){.cols{grid-template-columns:1fr 1fr;gap:3rem 5rem}}
+@media (min-width:1024px){.cols{grid-template-columns:repeat(4,1fr)}}
+.cols h3{font:900 2.2rem/1.2 var(--disp);text-transform:uppercase;border-bottom:1px solid var(--text);padding-bottom:.9rem;margin-bottom:1rem}
+.cols li{position:relative;z-index:10;padding:.3rem 0;font-size:1.1rem;font-weight:400;color:var(--muted)}
+.cols li::before{content:"";position:absolute;left:-.5rem;right:-.5rem;bottom:.3rem;top:100%;background:#fff;transition:all .7s cubic-bezier(0,0,.2,1)}
+.cols li:hover::before{top:0}
+.cols li div{position:relative;mix-blend-mode:difference}
+.cols li:hover div{color:#fff}
+.words-splitted .wd{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .015em}.words-splitted .ch{display:inline-block}
+#guild{min-height:100vh;padding:5rem 0;display:flex;flex-direction:column;justify-content:center}
+@media (min-width:1024px){#guild{padding:10rem 0}}
+.guild-copy{max-width:460px;margin:0 auto;text-align:center;line-height:1.2}
+.guild-copy .title{line-height:.95}
+.guild-copy .subtitle{font-size:1.15rem}
+.strip-row{font:900 52px/1 var(--disp);text-transform:uppercase;margin-top:2.25rem}
+.strip-row.first{margin-top:4rem}
+@media (min-width:1024px){.strip-row{font-size:86px}.strip-row.first{margin-top:6rem}}
+@media (min-width:1536px){.strip-row{font-size:100px}}
+.member{display:inline-flex;align-items:flex-start;margin-right:2rem}
+.member::after{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--red);margin:.5em 0 0 2rem}
+@media (min-width:768px){.member{margin-right:2.5rem}.member::after{margin-left:2.5rem}}
+@media (min-width:1024px){.member{margin-right:3rem}.member::after{margin-left:3rem}}
+.who{display:flex;flex-direction:column;align-items:center}
+.name{padding:0 .03em}
+.role{font:400 .95rem/1.3 "Barlow",sans-serif;text-transform:none;margin-top:.6rem;color:var(--muted)}
+.in{font:400 .95rem/1 "Barlow",sans-serif;padding:.25rem .4rem;min-height:24px;text-transform:none;color:var(--red)}
+#end{height:30vh;display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;gap:.4rem 1.2rem;padding:0 1rem 2rem;text-align:center;font-size:.95rem;color:var(--muted)}
+#end a{color:var(--text);border-bottom:1px solid var(--red)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header id="main-header">
+  <nav>
+    <a href="#home" data-cursor="400" class="logo" aria-label="Portico home">PORTIC<i></i></a>
+    <ul class="nav-list">
+      <li><a href="../../contact.html" data-cursor="100">Let’s talk</a></li>
+      <li><a class="fws" href="/portfolio" data-cursor="100" aria-label="Concept by Forth Worth Studios"><img src="../../logo.png" alt=""><span>Concept by Forth Worth</span></a></li>
+      <li class="has-dropdown">
+        <button class="burger" data-cursor="100" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <ul class="dropdown">
+          <li><a href="#home">Home</a></li><li><a href="#craft">Craft</a></li><li><a href="#guild">Team</a></li>
+          <li class="close"><span>close</span></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<div id="loader" role="status"><h3>PORTICO</h3><span id="counter">0</span><span>%</span></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<div id="smooth-wrapper">
+  <div id="smooth-content">
+    <main id="content">
+      <section id="home">
+        <div class="container">
+          <h1 id="main-title" class="title">DRAWN <span class="text-outline">IN</span> <span class="red">LIGHT</span></h1>
+          <p id="main-description" class="subtitle">We build <strong>rooms out of light</strong>, where architecture meets <strong>digital craft</strong>, so studios can sell a space <strong>before the first brick.</strong></p>
+        </div>
+      </section>
+
+      <section id="craft">
+        <div class="ov"><h3 class="marquee strip" data-duration="30" aria-label="What we draw"><span class="text-outline">What we draw</span><span>What we draw</span></h3></div>
+        <div class="container">
+          <div class="cols">
+            <div class="words-splitted" data-amount="1"><h3>Concept</h3><ul><li><div>Strategy &amp; Positioning</div></li><li><div>Spatial Storytelling</div></li><li><div>Creative Direction</div></li></ul></div>
+            <div class="words-splitted" data-amount="1"><h3>Visuals</h3><ul><li><div>3D Visualisation</div></li><li><div>Archviz Rendering</div></li><li><div>Post Production</div></li></ul></div>
+            <div class="words-splitted" data-amount="1"><h3>Interactive</h3><ul><li><div>WebGL Experiences</div></li><li><div>Real-time 3D</div></li><li><div>Experiential UI</div></li></ul></div>
+            <div class="words-splitted" data-amount="1"><h3>Film</h3><ul><li><div>Cinematic Renders</div></li><li><div>Motion Design</div></li><li><div>Brand Films</div></li></ul></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="guild">
+        <div class="container">
+          <div class="guild-copy words-splitted" data-amount="3">
+            <h2 class="title">THE<br><span class="text-outline">DRAFTING</span><br>ROOM</h2>
+            <p class="subtitle">A small, mixed crew of <strong>designers</strong>, <strong>artists</strong> and <strong>engineers</strong> who like turning a flat plan into a place you can walk through.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="ov" id="names"></div>
+      <div id="end"><span>Portico is a concept by Forth Worth Studios. The studio and its people are invented.</span><a href="../../contact.html" data-cursor="100">Start a project →</a></div>
+    </main>
+  </div>
+</div>
+
+<script type="importmap">{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "gsap":"https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js",
+  "gsap/":"https://cdn.jsdelivr.net/npm/gsap@3.13.0/"}}</script>
+<script>
+/* if the libraries never load, show a readable page instead of the loader */
+setTimeout(function () {
+  var l = document.getElementById("loader");
+  if (window.__built || !l) return;
+  l.remove();
+  ["content", "main-header", "main-title", "main-description"].forEach(function (id) { document.getElementById(id).style.opacity = 1; });
+}, 12000);
+</script>
+<script type="module">
+import * as THREE from "three";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger.js";
+import { ScrollSmoother } from "gsap/ScrollSmoother.js";
+import { SplitText } from "gsap/SplitText.js";
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const small = innerWidth <= 768;
+THREE.ColorManagement.enabled = false;
+
+/* ── team name rows ── */
+const ROWS = [
+  [32, "", [["Matteo", "3D Artist"], ["Ines", "Architect"], ["Kabir", "Developer"], ["Noor", "Creative Director"]]],
+  [35, "reverse", [["Rafael", "CG Supervisor"], ["Tara", "Motion Designer"], ["Emil", "Technical Artist"], ["Zoya", "Product Designer"]]],
+  [30, "", [["Dario", "Lighting Artist"], ["Meher", "Interior Designer"], ["Oskar", "WebGL Developer"], ["Anaya", "Film Producer"]]]
+];
+ROWS.forEach(([dur, dir, people], r) => {
+  const h = document.createElement("h3");
+  h.className = "strip-row strip" + (r ? "" : " first");
+  h.dataset.duration = dur; if (dir) h.dataset.direction = dir;
+  h.innerHTML = people.map(([n, role], k) => `<span class="member"><span class="who"><span class="name${k % 2 ? " text-outline" : ""}">${n}</span><span class="role">${role}</span><a class="in" href="#guild" data-cursor="60" aria-label="${n} on LinkedIn">in</a></span></span>`).join("");
+  $("#names").appendChild(h);
+});
+
+/* ── marquees ── */
+$$(".strip").forEach(strip => {
+  const one = strip.innerHTML;
+  strip.innerHTML = one.repeat(4);
+  [...strip.children].slice(one && strip.children.length / 4).forEach(c => c.setAttribute("aria-hidden", "true"));
+  if (reduced) return;
+  const rev = strip.dataset.direction === "reverse";
+  const loop = gsap.fromTo(strip, { xPercent: rev ? -25 : 0 }, { xPercent: rev ? 0 : -25, duration: +strip.dataset.duration, repeat: -1, ease: "none" });
+  const slow = gsap.to(loop, { timeScale: .15, duration: .5, ease: "power3.out", paused: true });
+  strip.addEventListener("mouseenter", () => slow.play());
+  strip.addEventListener("mouseleave", () => slow.reverse());
+});
+
+/* ── renderer ── */
+const renderer = new THREE.WebGLRenderer({ antialias: devicePixelRatio < 2 });
+const dpr = Math.min(devicePixelRatio, 2);
+renderer.setPixelRatio(dpr);   /* size is set by sizeGl(), from the canvas's CSS box */
+renderer.domElement.className = "gl";
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, .1);
+camera.position.set(0, 0, reduced ? 12 : 60);
+
+const shared = {
+  uOpacity: { value: small ? .5 : 1 }, uProgress: { value: 0 }, uIntro: { value: reduced ? 1 : 0 }, uTime: { value: 0 },
+  uCursor: { value: new THREE.Vector2(-4, -3) }, uColorA: { value: new THREE.Color("#ffb4a4") }, uColorD: { value: new THREE.Color("#cc2a1e") }
+};
+const vertexShader = `
+attribute vec3 position2, position3; attribute float scale, opacity;
+uniform float uProgress, uTime; uniform vec2 uCursor;
+varying float vOpacity, vScale, vVawe; varying vec3 vPos, vColor;
+void main(){
+  float progress = uProgress * 1.999, f = fract(progress);
+  vec3 posA = mix(position, position2, step(1., progress)), posB = mix(position2, position3, step(1., progress));
+  vec3 mixed = mix(posA, posB, smoothstep(.01, .99, f));
+  float vawe = sin(smoothstep(.1, .95, f) * 3.14); vawe = vawe * vawe * vawe;
+  vec4 world = modelMatrix * vec4(mixed * (1. + vawe * 5.), 1.);
+  world.xyz += normalize(normal) * vawe * 6. * scale;
+  float sf = scale * 2. - 1., off = scale * 10., intensity = (.05 + vawe * .2) * sf;
+  world.x += sin(uTime * scale + off) * intensity; world.y += cos(uTime * scale + off) * intensity;
+  vec2 diff = world.xy - uCursor; float near = 1. - smoothstep(0., 4., length(diff));
+  world.xyz += normalize(vec3(diff, 1.)) * near * (.5 + vawe);
+  gl_Position = projectionMatrix * viewMatrix * world;
+  float size = clamp(6. * scale, 2., 6.);
+  gl_PointSize = 1.45 * (size + (sin(uTime * 5. + off) * .5 + .5) * 1.9 * sf - 1.5 * vawe * sf) + near * 12.;
+  vOpacity = opacity; vScale = scale; vPos = world.xyz; vColor = color; vVawe = vawe;
+}`;
+const fragmentShader = `
+uniform float uTime, uIntro, uOpacity; uniform vec3 uColorA, uColorD;
+varying float vOpacity, vScale, vVawe; varying vec3 vPos, vColor;
+vec4 mod289(vec4 x){return x - floor(x * (1./289.)) * 289.;}
+vec3 mod289(vec3 x){return x - floor(x * (1./289.)) * 289.;}
+vec4 perm(vec4 x){return mod289(((x * 34.) + 1.) * x);}
+float noise3D(vec3 p){
+  vec3 a = floor(p), d = p - a; d = d * d * (3. - 2. * d);
+  vec4 b = a.xxyy + vec4(0., 1., 0., 1.), k1 = perm(b.xyxy), k2 = perm(k1.xyxy + b.zzww);
+  vec4 c = k2 + a.zzzz, k3 = perm(c), k4 = perm(c + 1.);
+  vec4 o1 = fract(k3 * (1./41.)), o2 = fract(k4 * (1./41.)), o3 = o2 * d.z + o1 * (1. - d.z);
+  vec2 o4 = o3.yw * d.x + o3.xz * (1. - d.x);
+  return o4.y * d.y + o4.x * (1. - d.y);
+}
+void main(){
+  float strength = smoothstep(.7, .8, 1. - 2. * distance(gl_PointCoord, vec2(.5)));
+  float pct = noise3D((vPos + uTime * .5) * .5) * 2. - .5;
+  vec3 color = mix(uColorD, uColorA, pct);
+  float a = vScale * vOpacity * uIntro;
+  a *= (1. - smoothstep(1., -3., vPos.z) * .8) * (1. - vVawe * .3);
+  a *= uOpacity;
+  gl_FragColor = vec4(strength * color, a);
+}`;
+const material = uniforms => new THREE.ShaderMaterial({ uniforms, vertexShader, fragmentShader, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true, transparent: true });
+
+const PALETTE = ["#d9b892", "#cc2a1e", "#e8cfae", "#8f1d14", "#f5f0e8", "#ff6a5c"].map(c => new THREE.Color(c));
+function points(count, extra) {
+  const g = new THREE.BufferGeometry(), normal = new Float32Array(count * 3), color = new Float32Array(count * 3), scale = new Float32Array(count), v = new THREE.Vector3();
+  for (let i = 0; i < count; i++) {
+    v.randomDirection().toArray(normal, i * 3);
+    PALETTE[i % PALETTE.length].toArray(color, i * 3);
+    scale[i] = Math.random() * extra;
+  }
+  g.setAttribute("normal", new THREE.BufferAttribute(normal, 3));
+  g.setAttribute("color", new THREE.BufferAttribute(color, 3));
+  g.setAttribute("scale", new THREE.BufferAttribute(scale, 1));
+  g.setAttribute("opacity", new THREE.BufferAttribute(new Float32Array(count).fill(1), 1));
+  return g;
+}
+
+/* dust */
+const dustGeo = points(700, 2);
+const dustPos = new Float32Array(700 * 3).map(() => (Math.random() - .5) * 20);
+["position", "position2", "position3"].forEach(n => dustGeo.setAttribute(n, new THREE.BufferAttribute(dustPos, 3)));
+const dust = new THREE.Points(dustGeo, material({ ...shared, uProgress: { value: 0 } }));
+dust.frustumCulled = false; scene.add(dust);
+
+/* ── image → particles ── */
+const ART = "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_";
+const SHAPES = [
+  { id: "083329_68b0ca3f-6258-4754-9fba-bd40cf713b1a", width: 13 },
+  { id: "083327_11ed27de-4ed3-4b0e-84f7-b730a41b8777", width: 12 },
+  { id: "083329_f17edee0-14be-4e87-9f31-f75cf8a6157b", height: 10.5 }
+];
+const load = shape => new Promise((res, rej) => {
+  const img = new Image(); img.crossOrigin = "anonymous";
+  img.onload = () => res(img); img.onerror = rej;
+  setTimeout(rej, 12000);
+  img.src = ART + shape.id + ".png&w=1200&q=90";
+});
+function imagePositions(img, shape, count) {
+  const W = img.naturalWidth, H = img.naturalHeight, c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0);
+  const d = g.getImageData(0, 0, W, H).data, n = W * H;
+  const lum = new Float32Array(n), obj = new Uint8Array(n), tmp = new Float32Array(n), bl = new Float32Array(n);
+  let x0 = W, x1 = 0, y0 = H, y1 = 0;
+  for (let i = 0, y = 0; y < H; y++) for (let x = 0; x < W; x++, i++) {
+    const r = d[i * 4], gg = d[i * 4 + 1], b = d[i * 4 + 2];
+    lum[i] = (.299 * r + .587 * gg + .114 * b) / 255;
+    if (r - b > 20 && r > 80) { obj[i] = 1; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  }
+  const R = Math.max(2, Math.round(W / 400));
+  const blur = (src, dst, len, lines, step, stride) => {
+    for (let l = 0; l < lines; l++) {
+      const base = l * stride; let sum = 0;
+      for (let k = -R; k <= R; k++) sum += src[base + Math.min(len - 1, Math.max(0, k)) * step];
+      for (let k = 0; k < len; k++) {
+        dst[base + k * step] = sum / (2 * R + 1);
+        sum += src[base + Math.min(len - 1, k + R + 1) * step] - src[base + Math.max(0, k - R) * step];
+      }
+    }
+  };
+  blur(lum, tmp, W, H, 1, W); blur(tmp, bl, H, W, W, 1);
+  const cdf = new Float64Array(n); let total = 0;
+  for (let i = 0, y = 0; y < H; y++) for (let x = 0; x < W; x++, i++) {
+    if (obj[i] && x >= R && x < W - R && y >= R && y < H - R) {
+      const edge = Math.abs(bl[i - R] - bl[i + R]) + Math.abs(bl[i - R * W] - bl[i + R * W]);
+      const rim = !(obj[i - 1] && obj[i + 1] && obj[i - W] && obj[i + W]) ? 1 : 0;
+      total += .06 + lum[i] ** 3 * .5 + Math.min(edge * 30, 4) + rim * 3.5;
+    }
+    cdf[i] = total;
+  }
+  if (!total) throw new Error("no object in image");
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, s = shape.width ? shape.width / (x1 - x0) : shape.height / (y1 - y0);
+  const out = new Float32Array(count * 3);
+  for (let p = 0; p < count; p++) {
+    const t = Math.random() * total; let lo = 0, hi = n - 1;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (cdf[mid] > t) hi = mid; else lo = mid + 1; }
+    const px = lo % W + Math.random(), py = (lo / W | 0) + Math.random();
+    out[p * 3] = (px - cx) * s; out[p * 3 + 1] = -(py - cy) * s;
+    out[p * 3 + 2] = (lum[lo] - .55) * .5 + (Math.random() - .5) * .18;
+  }
+  return out;
+}
+const fallback = count => {   /* a soft sphere, only if an image cannot be read */
+  const out = new Float32Array(count * 3), v = new THREE.Vector3();
+  for (let i = 0; i < count; i++) v.randomDirection().multiplyScalar(4.5).toArray(out, i * 3);
+  return out;
+};
+
+/* ── pointer, cursor glow ── */
+const ndc = new THREE.Vector2(-.85, -.45), ray = new THREE.Raycaster(), hit = new THREE.Vector3(-4, -3, 1);
+const noMouse = small || matchMedia("(hover: none)").matches;
+if (noMouse) { ndc.set(0, 0); hit.set(-100, -100, 1); }   /* no mouse: view centred, nothing pushes the points */
+const plane = new THREE.Mesh(new THREE.PlaneGeometry(200, 200)); plane.position.z = 1; plane.updateMatrixWorld();
+let dotWidth = 16, dotNow = 16, glowTo = 1, glow = null;
+if (!small) {
+  const c = document.createElement("canvas"); c.width = c.height = 256;
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.beginPath(); g.arc(128, 128, 126, 0, 7); g.fill();
+  glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, opacity: .1, depthWrite: false }));
+  scene.add(glow);
+}
+const cursor = $("#cursor");
+addEventListener("mousemove", e => {
+  ndc.set(2 * e.clientX / innerWidth - 1, -2 * e.clientY / innerHeight + 1);
+  cursor.style.left = e.clientX + "px"; cursor.style.top = e.clientY + "px";
+});
+$$("[data-cursor]").forEach(el => {
+  el.addEventListener("mouseenter", () => { dotWidth = +el.dataset.cursor; glowTo = 0; });
+  el.addEventListener("mouseleave", () => { dotWidth = 16; glowTo = 1; });
+});
+
+/* ── grain pass ── */
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const grain = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uResolution: { value: new THREE.Vector2() }, uSize: { value: 300 }, dpr: { value: dpr },
+    uIntro: { value: reduced ? 1 : 0 }, uTime: { value: 0 }, uBg: { value: new THREE.Color("#0b0809") } },
+  vertexShader: "varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+  fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 uResolution; uniform float uSize, dpr, uIntro, uTime; uniform vec3 uBg; varying vec2 vUv;
+  float random(vec2 s){return fract(sin(dot(s, vec2(12.9898, 78.233))) * 43758.5453123);}
+  void main(){
+    vec4 scene = texture2D(tDiffuse, vUv);
+    float aspect = uResolution.y / uResolution.x;
+    vec2 st = gl_FragCoord.xy / uResolution; st.y *= aspect;
+    vec2 ipos = floor(st * uSize);
+    float dotv = 1. - smoothstep(.1, .3, length(ipos + .5 - st * uSize));
+    dotv = dotv / (dpr * dpr) * random(ipos * (fract(uTime * .013) + .5));
+    vec2 center = vec2(.5, .5 * aspect) * dpr;
+    float tcp = max(scene.r, scene.g);
+    vec3 dark = uBg + dotv * .15 * (dpr * dpr - length(center - st)) * uIntro;
+    gl_FragColor = vec4(mix(uBg + scene.rgb, dark, 1. - smoothstep(0., .2, tcp)), 1.);
+  }`
+});
+composer.addPass(grain);
+function sizeGl() {
+  /* measure the canvas itself: on phones innerWidth can be wrong while the page is still laying out */
+  const w = renderer.domElement.clientWidth || innerWidth, ht = renderer.domElement.clientHeight || innerHeight;
+  camera.aspect = w / ht; camera.updateProjectionMatrix();
+  renderer.setSize(w, ht, false); composer.setPixelRatio(dpr); composer.setSize(w, ht);
+  renderer.getDrawingBufferSize(grain.uniforms.uResolution.value);
+  grain.uniforms.uSize.value = w < 540 ? 40 : w < 768 ? 80 : w < 1020 ? 120 : w < 1400 ? 200 : 300;
+}
+sizeGl();
+new ResizeObserver(sizeGl).observe(renderer.domElement);
+
+/* ── frame loop ── */
+let cloud = null, last = 0, time = 0;
+renderer.setAnimationLoop(now => {
+  const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now; time += dt;
+  shared.uTime.value = grain.uniforms.uTime.value = reduced ? 0 : time;
+  camera.lookAt(0, 0, 0);
+  composer.render();
+  if (!noMouse) { ray.setFromCamera(ndc, camera); const h = ray.intersectObject(plane)[0]; if (h) hit.copy(h.point); }
+  else shared.uCursor.value.set(-100, -100);
+  const k = Math.min(1, dt * 4);
+  if (!reduced) { camera.position.x += (ndc.x * 4 - camera.position.x) * k; camera.position.y += (ndc.y * 4 - camera.position.y) * k; }
+  shared.uCursor.value.lerp(hit, k);
+  dotNow += (dotWidth - dotNow) * Math.min(1, dt * 10); cursor.style.width = dotNow + "px";
+  if (glow) {
+    const s = glow.scale.x + (glowTo - glow.scale.x) * Math.min(1, dt * 10);
+    glow.scale.set(s, s, 1); glow.position.lerp(hit, Math.min(1, dt * 6));
+  }
+  if (cloud) {
+    if (!reduced) { cloud.rotation.y = Math.sin(time * .5) * .15; cloud.rotation.z = Math.sin(-time * .5) * .15; }
+    cloud.scale.setScalar(Math.min(1, camera.aspect / 1.25, innerHeight / 720));
+  }
+});
+
+/* ── title fit ── */
+const title = $("#main-title");
+function fitTitle() {
+  const box = title.parentElement, cs = getComputedStyle(box);
+  const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  title.style.setProperty("--fit", "100px"); title.style.display = "inline-block";
+  const w = title.getBoundingClientRect().width;
+  title.style.display = "";
+  title.style.setProperty("--fit", Math.min(100 * avail / w * .995, innerHeight * .26) + "px");
+}
+addEventListener("resize", () => { sizeGl(); fitTitle(); });
+
+/* ── scroll ── */
+const STOPS = [[0, 2.45, 0], [0, -1.1, 0], [5.3, -.4, 0]].map(p => new THREE.Vector3(...p).multiplyScalar(small ? .5 : 1));
+const sectionH = () => innerHeight * (small ? 1.3 : 1.5);
+let smoother = null;
+function scrollSystem() {
+  gsap.to(dust.rotation, { x: Math.PI * 2, y: Math.PI * 2, ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 1 } });
+  if (reduced) {
+    const follow = () => {
+      shared.uProgress.value = Math.min(1, scrollY / (sectionH() * 2));
+      const t = Math.min(2, scrollY / (sectionH() * 2 * 7 / 6) * 2), i = Math.min(1, t | 0);
+      cloud.position.lerpVectors(STOPS[i], STOPS[i + 1], t - i);
+    };
+    addEventListener("scroll", follow, { passive: true }); follow();
+    return;
+  }
+  gsap.to(shared.uProgress, { value: 1, ease: "none", scrollTrigger: { trigger: "#content", scrub: 1, start: "top top", end: () => "+=" + sectionH() * 2, invalidateOnRefresh: true } });
+  const path = gsap.timeline({ scrollTrigger: { trigger: "#content", scrub: 1, start: "top top", end: () => "+=" + sectionH() * 2 * 7 / 6, invalidateOnRefresh: true } });
+  [1, 2].forEach(i => path.to(cloud.position, { x: STOPS[i].x, y: STOPS[i].y, z: STOPS[i].z, duration: 1, ease: "power3.inOut" }));
+  $$(".words-splitted").forEach(el => {
+    const split = new SplitText(el, { type: "words,chars", wordsClass: "wd", charsClass: "ch" });
+    gsap.set(split.chars, { autoAlpha: 0, y: 100 });
+    gsap.to(split.chars, { y: 0, rotate: 0, autoAlpha: 1, ease: "power3.out", stagger: { amount: el.dataset.amount / 2 }, scrollTrigger: { trigger: el, start: small ? "top 60%" : "top 90%", once: true } });
+  });
+}
+
+/* ── menu ── */
+const drop = $(".dropdown"), burger = $(".burger"), items = $$(".dropdown li");
+const narrow = () => innerWidth <= 1023 || matchMedia("(hover: none)").matches;
+const menu = gsap.timeline({ paused: true, onStart: () => gsap.set(drop, { autoAlpha: 1 }), onReverseComplete: () => gsap.set(drop, { autoAlpha: 0 }) });
+menu.from(items, { duration: .5, ease: "back", autoAlpha: 0, y: -50, stagger: { amount: .2 } });
+let menuOn = false;
+const setMenu = on => {
+  menuOn = on; burger.setAttribute("aria-expanded", on);
+  if (on) { gsap.set(drop, { autoAlpha: 1 }); menu.play(); } else menu.reverse();
+};
+const holder = $(".has-dropdown");
+holder.addEventListener("mouseenter", () => { if (!narrow()) setMenu(true); });
+holder.addEventListener("mouseleave", () => { if (!narrow()) setMenu(false); });
+burger.addEventListener("click", () => setMenu(narrow() ? !menuOn : true));
+$(".dropdown .close").addEventListener("click", () => setMenu(false));
+addEventListener("keydown", e => { if (e.key === "Escape" && menuOn) setMenu(false); });
+$$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const id = a.getAttribute("href");
+  if (a.closest(".dropdown")) setMenu(false);
+  if (a.classList.contains("in")) return;
+  if (smoother) smoother.scrollTo(id, true); else $(id).scrollIntoView();
+}));
+
+/* ── load, then intro ── */
+const counter = $("#counter");
+const step = (n, done) => gsap.to(counter, { duration: reduced ? 0 : 1, innerText: n, snap: "innerText", onComplete: done });
+function intro() {
+  const loader = $("#loader");
+  if (reduced) {
+    loader.remove();
+    gsap.set(["#main-header", "#content", "#main-title", "#main-description"], { opacity: 1 });
+    return;
+  }
+  const tl = gsap.timeline();
+  const chars = new SplitText(loader.querySelectorAll("h3, span"), { type: "chars" }).chars;
+  tl.to(chars, { y: 200, autoAlpha: 0, duration: .8, ease: "back.in", stagger: { amount: .5 }, onComplete: () => loader.style.display = "none" }, 0);
+  tl.to("#content", { autoAlpha: 1, duration: .5 }, .5);
+  tl.to(camera.position, { z: 12, duration: 3, ease: "power4.out" }, .5);
+  tl.to([shared.uIntro, grain.uniforms.uIntro], { value: 1, duration: 3, ease: "power4.out" }, 1.3);
+  const words = new SplitText(title, { type: "lines,words", linesClass: "ln", wordsClass: "wd" }).words;
+  gsap.set(words, { y: 200, rotate: 15 });
+  tl.set(title, { opacity: 1 }, 1.75);
+  tl.to(words, { y: 0, rotate: 0, duration: 1, stagger: .1, ease: "power4.out" }, 1.75);
+  const desc = $("#main-description");
+  const letters = new SplitText(desc, { type: "words,chars" }).chars;
+  gsap.set(letters, { y: 50, rotate: 15, opacity: 0 });
+  tl.set(desc, { opacity: 1 }, 2);
+  tl.to(letters, { y: 0, rotate: 0, opacity: 1, duration: .5, stagger: { amount: .5 }, ease: "power4.out" }, 2);
+  tl.fromTo("#main-header", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 1, ease: "power4.out" }, 2);
+}
+async function boot() {
+  window.__built = true;
+  scrollTo(0, 0);
+  if (!reduced) smoother = ScrollSmoother.create({ wrapper: "#smooth-wrapper", content: "#smooth-content", smooth: 1.5, speed: 1, smoothTouch: .2, effects: true });
+  window.__smoother = smoother;
+  await document.fonts.load('900 100px "Big Shoulders Display"').catch(() => {});
+  await document.fonts.ready;
+  fitTitle(); step(25);
+  const count = small ? 25000 : 60000, sets = [];
+  const pending = SHAPES.map(shape => { const p = load(shape); p.catch(() => {}); return p; });   /* fetch all three at once */
+  for (let i = 0; i < 3; i++) {
+    try { sets.push(imagePositions(await pending[i], SHAPES[i], count)); }
+    catch (err) { console.warn("shape " + (i + 1) + " unavailable", err); sets.push(fallback(count)); }
+    if (i < 2) step(50 + i * 25);
+  }
+  /* shuffle the first shape only, so points swap partners as they burst */
+  const a = sets[0];
+  for (let n = count - 1; n >= 1; n--) {
+    const i = Math.floor(Math.random() * (n - 1));
+    for (let c = 0; c < 3; c++) { const t = a[n * 3 + c]; a[n * 3 + c] = a[i * 3 + c]; a[i * 3 + c] = t; }
+  }
+  const geo = points(count, 1);
+  ["position", "position2", "position3"].forEach((n, i) => geo.setAttribute(n, new THREE.BufferAttribute(sets[i], 3)));
+  cloud = new THREE.Points(geo, material({ ...shared }));
+  cloud.frustumCulled = false; cloud.position.copy(STOPS[0]); scene.add(cloud);
+  scrollSystem();
+  ScrollTrigger.refresh();
+  gsap.killTweensOf(counter);
+  step(100, intro);
+}
+boot();
+</script>
+</body>
+</html>

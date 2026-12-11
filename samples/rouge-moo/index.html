@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rouge Moo Oat Milk · A Forth Worth Studios concept</title>
+<meta name="description" content="A scroll-driven oat milk brand with a 3D carton. Designed and built by Forth Worth Studios.">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<style>
+@font-face{font-family:'Big Shoulders Display';font-weight:900;font-display:swap;src:url('../../fonts/BigShouldersDisplay-900-normal-latin.woff2') format('woff2')}
+@font-face{font-family:'Barlow';font-weight:300;font-display:swap;src:url('../../fonts/Barlow-300-normal-latin.woff2') format('woff2')}
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url('../../fonts/Barlow-400-normal-latin.woff2') format('woff2')}
+:root{--ink:#0b0809;--cream:#f5f0e8;--c1:#cc2a1e;--c2:#0b0809;--c3:#ff6a5c;--c4:#e8998a;--c5:#8f1d14;--c6:#d99a4e;--gut:clamp(16px,2.1vw,40px);
+  --hero:#f2e6d3;--deep:#cc2a1e;--pill:#cc2a1e;--sh:#0b0809;--head:#0b0809}
+body[data-flavour="1"]{--hero:#cc2a1e;--deep:#8f1d14;--pill:#0b0809;--sh:#5a120d;--head:#f5f0e8}
+body[data-flavour="2"]{--hero:#1d1210;--deep:#4a2018;--pill:#cc2a1e;--sh:#5a120d;--head:#f5f0e8}
+body[data-flavour="3"]{--hero:#f1c4b8;--deep:#0b0809;--pill:#0b0809;--sh:#8f1d14;--head:#0b0809}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Barlow',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+#intro{position:fixed;inset:0;z-index:9;background:var(--cream);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rainbowDebut{font-weight:300;font-size:clamp(58px,11.6vw,224px);line-height:.9;letter-spacing:-.035em;text-transform:uppercase;text-align:center}
+.rainbowDebut>span{display:block;white-space:nowrap}
+.lettre{display:inline-block;transform:scale(.8);color:var(--cream)}
+.sideTags{position:absolute;top:54%;left:var(--gut);right:var(--gut);display:flex;justify-content:space-between;font-size:clamp(14px,1.3vw,25px);text-transform:uppercase;letter-spacing:.02em}
+.sideTags span{padding:0 6vw;visibility:hidden;opacity:0;transform:translateY(100%)}
+.innerEtoiles svg{position:absolute;width:clamp(16px,1.6vw,30px);aspect-ratio:1;opacity:0}
+#wipe{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden}
+#wipe i{position:absolute;border-radius:50%;background:var(--hero);transform:scale(0)}
+
+.header{position:fixed;top:0;left:0;right:0;z-index:8;pointer-events:none}
+.header a{pointer-events:auto}
+.mark{position:absolute;left:var(--gut);top:clamp(22px,2.4vw,46px);font:900 clamp(30px,3.1vw,60px)/1 'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;color:var(--head);transition:color .3s .3s}
+body[data-flavour="1"] .mark,body[data-flavour="2"] .mark{text-shadow:0 2px 16px rgba(11,8,9,.75)}
+.droite{position:absolute;right:var(--gut);top:var(--gut);display:flex;gap:10px}
+.droite a{background:#fff;border-radius:2em;height:clamp(44px,3.3vw,63px);padding:0 1.25em;display:flex;align-items:center;gap:8px;font-size:clamp(15px,1.1vw,21px);transition:transform .3s cubic-bezier(.65,0,.09,1.38);white-space:nowrap}
+.droite a:hover{transform:translateY(-2px)}
+.droite a.fws{background:var(--ink);color:var(--cream)}
+.fws img{height:.95em;width:auto;filter:brightness(0) invert(1)}
+
+.homeFond{background:var(--hero);transition:background-color .3s .3s;overflow:clip}
+.part1{height:400vh;position:relative}
+.wheel{position:fixed;top:0;left:calc(50% - 320vw);width:640vw;height:640vw;border-radius:50%;z-index:1;pointer-events:none}
+.step{position:absolute;inset:0}
+.stepChild{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100vw;height:100vh;display:flex}
+.half{flex:0 0 50%;height:100%;position:relative}
+.half.g{transform-origin:0 100%}.half.d{transform-origin:100% 100%}
+.art,.introG,.introD{position:absolute;inset:0}
+.introG{transform-origin:0 100%}.introD{transform-origin:100% 100%}
+.art{background-repeat:no-repeat;background-size:max(100vw,150vh) auto}
+.g .art{background-position:0 100%;transform-origin:0 100%}.d .art{background-position:100% 100%;transform-origin:100% 100%}
+.step.playing .g .art{animation:swayG 4.2s ease-in-out infinite}.step.playing .d .art{animation:swayD 4.6s ease-in-out infinite}
+@keyframes swayG{50%{transform:rotate(1.6deg) scale(1.015)}}
+@keyframes swayD{50%{transform:rotate(-1.6deg) scale(1.015)}}
+.mainCanvas{position:fixed;left:50%;bottom:0;height:100%;display:flex;align-items:center;justify-content:center;z-index:3;pointer-events:none}
+.mainCanvas canvas{display:block}
+.bulles{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bulles circle{fill:none;stroke:var(--ink);stroke-width:1.6;opacity:0}
+.sliderNav{position:fixed;inset:0;z-index:4;pointer-events:none}
+.arrows{position:absolute;right:var(--gut);top:calc(var(--gut) + clamp(70px,6.6vw,120px));display:flex;flex-direction:column;gap:clamp(12px,1.1vw,20px)}
+.btnRond{pointer-events:auto;width:clamp(55px,4.96vw,95px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .35s cubic-bezier(.65,0,.09,1.38)}
+.btnRond:hover{transform:scale(1.08)}
+.btnRond svg{width:30%;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pillWrap{position:absolute;left:50%;bottom:clamp(20px,3.3vh,30px)}
+.btnOmbre{pointer-events:auto;position:relative;display:block;z-index:0;font-size:clamp(17px,1.62vw,31px);line-height:2.4;white-space:nowrap}
+.btnOmbre .face{display:block;position:relative;background:var(--pill);color:#fff;border:1px solid var(--ink);border-radius:2em;padding:0 1.3em;overflow:hidden;transition:transform .1s;text-align:center}
+.btnOmbre::after{content:"";position:absolute;inset:0;border-radius:2em;background:var(--sh);transform:translateY(.15em);z-index:-1}
+.btnOmbre:hover .face{transform:translateY(.15em)}
+.face .ghost{visibility:hidden}.face .label{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+
+.sectionCercle{height:100vh;overflow:hidden;position:relative;z-index:2}
+.sectionCercle::before{content:"";position:absolute;left:0;right:0;top:calc(6vw + 30px);height:calc(100% - 6vw - 30px);background:var(--cream)}
+.arc{position:absolute;top:30px;left:0;width:100%;height:calc(6vw + 1px);transform-origin:0 100%;transform:scaleY(0)}
+.ring{position:absolute;top:0;left:calc(50% - 320vw);width:640vw;height:640vw;border-radius:50%}
+.cercle{position:absolute;inset:0}
+.etape{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
+.etapeText{flex-direction:column;padding-bottom:22vh}
+.etapeText h2{font-weight:300;text-transform:uppercase;font-size:clamp(32px,5.62vw,108px);line-height:.98;letter-spacing:-.02em}
+.etapeText p{margin-top:44px;font-size:clamp(16px,1.45vw,28px);font-weight:300}
+.etapeBenefice{padding-bottom:16vh}
+.data{width:max(336px,23vw)}
+.haut{background:var(--deep);color:#fff;text-transform:uppercase;font-weight:300;font-size:clamp(18px,1.62vw,31px);line-height:2.8;border-radius:.75em;transition:background-color .3s}
+.bas{background:#fff;aspect-ratio:.95;border-radius:.9em;margin-top:4px;position:relative}
+.bas p{padding:24px 13% 0;font-size:clamp(15px,1.15vw,22px);line-height:1.3}
+.bas>svg{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:min(12vw,200px);min-width:120px;aspect-ratio:1;fill:var(--deep);overflow:visible}
+.bas svg .line{fill:none;stroke:var(--deep);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.bas svg .white{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round}
+.bas svg g,.bas svg path{transform-box:fill-box;transform-origin:center}
+.run .bob{animation:bob 2.4s ease-in-out infinite}.run .bob:nth-of-type(2){animation-delay:.3s}.run .bob:nth-of-type(3){animation-delay:.6s}
+@keyframes bob{50%{transform:translateY(-8%) rotate(6deg)}}
+.run .wig{animation:wig 3s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.run .steam{animation:steam 2.2s infinite}.run .steam+.steam{animation-delay:.5s}
+@keyframes steam{0%{transform:translateY(10%);opacity:0}40%{opacity:1}100%{transform:translateY(-25%);opacity:0}}
+.etapeSpe{flex-direction:column;padding-bottom:42vh}
+.finale{font-weight:300;font-size:clamp(54px,10.4vw,200px);line-height:.9;text-transform:uppercase}
+.finale span{display:block;white-space:nowrap}.finale b{font-weight:300}
+.allBulles{position:absolute;left:1vw;top:52%;width:98vw;height:60vh;transform:translate(20%,-50%);pointer-events:none;fill:none;stroke:var(--ink);stroke-width:1.5}
+
+@media (max-width:600px){
+  .part1{height:100vh;overflow:hidden}
+  .wheel,.mainCanvas,.sliderNav{position:absolute}
+  .arrows{top:auto;bottom:calc(clamp(20px,3.3vh,30px) + 74px);flex-direction:row-reverse}
+  .droite{top:22px}.droite a{height:40px;font-size:14px;padding:0 .9em}.droite .opt{display:none}.fws span{display:none}
+  .sectionCercle{height:auto;overflow:hidden}
+  .ring{position:relative;left:0;width:100%;height:auto;border-radius:0;padding-top:30px}
+  .cercle{position:relative;transform:none!important}
+  .etape{position:relative;left:0;transform:none;width:100%;height:auto;padding:20px 16px}
+  .etapeText{padding:110px 16px 40px}.etapeSpe{padding:80px 16px 40px}
+  .data{width:100%;max-width:340px}.bas>svg{width:120px}
+  .allBulles{display:none}
+}
+@media (max-width:600px) and (orientation:portrait){.art{background-size:auto 62vh}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.arc{transform:none}}
+</style>
+</head>
+<body class="locked" data-flavour="0">
+<h1 class="sr">Rouge Moo oat milk, a concept by Forth Worth Studios</h1>
+
+<div id="intro" aria-hidden="true">
+  <div class="rainbowDebut"><span>Poured</span><span>bold from</span><span>the field</span></div>
+  <div class="sideTags"><span>Rouge</span><span>Moo</span></div>
+  <div class="innerEtoiles"></div>
+</div>
+<div id="wipe" aria-hidden="true"></div>
+
+<header class="header">
+  <a class="mark" href="#top">Rouge Moo</a>
+  <div class="droite">
+    <a class="opt" href="#top">Flavours</a>
+    <a class="opt" href="#story">Our oats</a>
+    <a class="fws" href="/portfolio" aria-label="Concept by Forth Worth Studios"><img src="../../logo.png" alt=""><span>Concept by Forth Worth</span></a>
+  </div>
+</header>
+
+<main class="homeFond" id="top">
+  <div class="part1">
+    <div class="wheel" aria-hidden="true"></div>
+    <div class="mainCanvas"><svg class="bulles" aria-hidden="true"></svg></div>
+    <div class="sliderNav">
+      <div class="arrows">
+        <button class="btnRond heroNext" aria-label="Next flavour"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        <button class="btnRond heroPrev" aria-label="Previous flavour"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+      </div>
+      <div class="pillWrap"><a class="btnOmbre" href="#story"><span class="face"><span class="ghost">Oat Original</span><span class="label" aria-live="polite">Oat Original</span></span></a></div>
+    </div>
+  </div>
+
+  <section class="sectionCercle" id="story">
+    <svg class="arc" viewBox="0 0 1440 87" preserveAspectRatio="none" aria-hidden="true"><path d="M0 87 C 360 -29 1080 -29 1440 87 Z" fill="#f5f0e8"/></svg>
+    <div class="ring">
+      <div class="cercle"><div class="etape etapeText"><h2>Rouge Moo? Oat milk?<br>What is all the fuss?</h2><p>(creamy, no cows involved)</p></div></div>
+      <div class="cercle"><div class="etape etapeBenefice"><div class="data"><div class="haut">Whole oats</div><div class="bas"><p>Gluten free oats, creamy and never chalky.</p>
+        <svg viewBox="0 0 200 200"><g class="bob"><ellipse cx="70" cy="110" rx="26" ry="52" transform="rotate(-22 70 110)"/><path class="white" d="M58 80 L82 140"/></g><g class="bob"><ellipse cx="128" cy="70" rx="26" ry="52" transform="rotate(18 128 70)"/><path class="white" d="M137 41 L119 99"/></g><g class="bob"><ellipse cx="138" cy="150" rx="22" ry="44" transform="rotate(64 138 150)"/><path class="white" style="stroke-width:5" d="M113 162 L163 138"/></g></svg></div></div></div></div>
+      <div class="cercle"><div class="etape etapeBenefice"><div class="data"><div class="haut">No added sugar</div><div class="bas"><p>Naturally sweet from the oats. Nothing sneaky.</p>
+        <svg viewBox="0 0 200 200"><g class="wig"><rect class="line" x="52" y="52" width="96" height="96" rx="18"/><path class="line" d="M78 104 l16 16 30-36"/></g></svg></div></div></div></div>
+      <div class="cercle"><div class="etape etapeBenefice"><div class="data"><div class="haut">Plant powered</div><div class="bas"><p>Made from plants, tastes like a sunny morning.</p>
+        <svg viewBox="0 0 200 200"><g class="wig"><path d="M100 172 C40 140 36 70 100 22 C164 70 160 140 100 172Z"/><path class="white" d="M100 160 V52 M100 108 L74 84 M100 132 L128 104"/></g></svg></div></div></div></div>
+      <div class="cercle"><div class="etape etapeBenefice"><div class="data"><div class="haut">Foams like a dream</div><div class="bas"><p>Steams silky and glossy for lattes at home.</p>
+        <svg viewBox="0 0 200 200"><path d="M42 84 h116 v28 a58 58 0 0 1 -116 0z"/><path class="line" d="M158 96 h10 a18 18 0 0 1 0 36 h-14"/><path style="fill:#fff" d="M84 104 c0 -10 16 -10 16 0 c0 -10 16 -10 16 0 c0 12 -16 20 -16 20 c0 0 -16 -8 -16 -20z"/><path class="line steam" d="M80 66 q-10 -14 0 -28 q10 -14 0 -28"/><path class="line steam" d="M112 66 q-10 -14 0 -28 q10 -14 0 -28"/></svg></div></div></div></div>
+      <div class="cercle"><div class="etape etapeSpe"><p class="finale"><span>Seriously</span><span>good.</span></p><svg class="allBulles" viewBox="0 0 1400 600" preserveAspectRatio="none" aria-hidden="true"><circle cx="120" cy="140" r="22"/><circle cx="260" cy="420" r="10"/><circle cx="400" cy="90" r="14"/><circle cx="540" cy="500" r="26"/><circle cx="700" cy="200" r="9"/><circle cx="860" cy="460" r="18"/><circle cx="980" cy="110" r="12"/><circle cx="1120" cy="380" r="24"/><circle cx="1260" cy="180" r="10"/><circle cx="1330" cy="520" r="16"/><circle cx="620" cy="330" r="7"/><circle cx="200" cy="300" r="13"/></svg></div></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* if the libraries never arrive, show a readable page */
+setTimeout(function () {
+  if (window.__started) return;
+  ["intro", "wipe"].forEach(function (id) { var n = document.getElementById(id); if (n) n.remove(); });
+  document.body.classList.remove("locked");
+}, 9000);
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
+gsap.registerPlugin(ScrollTrigger);
+window.__started = true;
+history.scrollRestoration = "manual"; scrollTo(0, 0);
+
+const W = innerWidth, H = innerHeight, mobile = W <= 600, touch = matchMedia("(hover: none)").matches;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FLAVOURS = [
+  { name: "Oat Original", band: "#cc2a1e", cloud: "#cc2a1e", side: "#f2e6d3", art: "094750_a84bfc6b-f01b-410a-85f8-3c966c625801" },
+  { name: "Vanilla", band: "#d99a4e", cloud: "#e8993f", side: "#cc2a1e", art: "094754_2e6ec8e3-d94e-4b77-bd4d-61281f161d52" },
+  { name: "Chocolate", band: "#4a2018", cloud: "#6a2d1f", side: "#1d1210", art: "094759_82cf29f3-9ae8-48cb-9d17-e69dba82eb0d" },
+  { name: "Barista", band: "#0b0809", cloud: "#8f1d14", side: "#f1c4b8", art: "094802_a4a8a4cd-fe3a-45f3-8aaa-7923dd61e3d8" }
+];
+const artURL = id => "https://images.higgs.ai/?default=1&output=webp&url=" + encodeURIComponent("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261128_" + id + ".png") + "&w=2048&q=90";
+
+/* ── the wheel ── */
+const wheel = $(".wheel"), steps = [];
+for (let i = 0; i < 8; i++) {
+  const step = document.createElement("div"); step.className = "step"; step.style.transform = `rotate(${45 * i}deg)`;
+  const art = `<div class="art" style="background-image:url('${artURL(FLAVOURS[i % 4].art)}')"></div>`;
+  step.innerHTML = `<div class="stepChild"><div class="half g">${i ? art : `<div class="introG">${art}</div>`}</div><div class="half d">${i ? art : `<div class="introD">${art}</div>`}</div></div>`;
+  wheel.appendChild(step); steps.push(step);
+}
+
+/* fetch every flavour illustration up front so a swing never lands on an empty panel */
+FLAVOURS.forEach(f => { new Image().src = artURL(f.art); });
+
+/* ── the carton ── */
+const holder = $(".mainCanvas");
+const size = W >= 650 ? Math.max(650, Math.min(900, W / 2)) : .9 * W, margin = (H - size) / 2;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(size, size);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+holder.insertBefore(renderer.domElement, holder.firstChild);
+const camera = new THREE.PerspectiveCamera(40, 1, 1, 200);
+camera.position.set(0, W < 650 ? .6 : 0, W < 650 ? 70 : 84);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(renderer), .04).texture;
+scene.add(new THREE.AmbientLight(0xffffff, .45));
+const sun = new THREE.DirectionalLight(0xffffff, .6); sun.position.set(-30, 40, 60); scene.add(sun);
+const group = new THREE.Group(), groupMouse = new THREE.Group(), carton = new THREE.Group();
+scene.add(group); group.add(groupMouse); groupMouse.add(carton);
+
+await Promise.all([document.fonts.load('900 100px "Big Shoulders Display"'), document.fonts.load('400 40px Barlow'), document.fonts.load('300 40px Barlow')]).catch(() => {});
+await document.fonts.ready;
+
+function tex(w, h, draw) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
+}
+const disc = (g, x, y, rx, ry, fill, rot = 0) => { g.fillStyle = fill; g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, 7); g.fill(); };
+function front(f) {
+  return tex(512, 1243, g => {
+    g.fillStyle = "#f6f3ee"; g.fillRect(0, 0, 512, 1243);
+    g.textAlign = "center"; g.fillStyle = "#0b0809";
+    g.font = '900 190px "Big Shoulders Display", Impact, sans-serif';
+    g.fillText("ROUGE", 256, 220, 460); g.fillText("MOO", 256, 385, 460);
+    g.fillStyle = f.band; g.fillRect(0, 440, 512, 100);
+    g.fillStyle = "#fff"; g.font = '900 62px "Big Shoulders Display", Impact, sans-serif'; g.fillText(f.name.toUpperCase(), 256, 512, 470);
+    [[150, 800, 110], [260, 740, 140], [380, 800, 115], [200, 880, 120], [330, 885, 125]].forEach(c => disc(g, c[0], c[1], c[2], c[2] * .85, f.cloud));
+    /* the cow */
+    disc(g, 150, 740, 62, 34, "#f6f3ee", .4); disc(g, 362, 740, 62, 34, "#f6f3ee", -.4);
+    disc(g, 204, 668, 18, 40, "#d99a4e", -.5); disc(g, 308, 668, 18, 40, "#d99a4e", .5);
+    disc(g, 256, 800, 112, 128, "#fff");
+    disc(g, 205, 752, 50, 60, "#0b0809", .5);
+    disc(g, 214, 776, 14, 17, "#fff"); disc(g, 298, 776, 14, 17, "#0b0809");
+    disc(g, 217, 779, 7, 9, "#0b0809"); disc(g, 301, 773, 5, 6, "#fff");
+    disc(g, 256, 880, 92, 58, "#f2a79c"); disc(g, 224, 874, 11, 17, "#8f1d14", .3); disc(g, 288, 874, 11, 17, "#8f1d14", -.3);
+    /* oats */
+    [[70, 1010, -.5], [112, 1050, .4], [440, 1000, .6], [404, 1055, -.3], [66, 640, .5], [450, 625, -.6]].forEach(o => {
+      disc(g, o[0], o[1], 17, 36, "#d99a4e", o[2]);
+      g.strokeStyle = "#f6f3ee"; g.lineWidth = 4; g.beginPath(); g.moveTo(o[0] - Math.sin(-o[2]) * 22, o[1] - Math.cos(o[2]) * 22); g.lineTo(o[0] + Math.sin(-o[2]) * 22, o[1] + Math.cos(o[2]) * 22); g.stroke();
+    });
+    g.fillStyle = "#0b0809"; g.font = '900 70px "Big Shoulders Display", Impact, sans-serif'; g.fillText("OAT MILK", 256, 1130);
+    g.font = "400 38px Barlow, sans-serif"; g.fillText("1 L", 256, 1190);
+  });
+}
+function side(f) {
+  return tex(256, 620, g => {
+    g.fillStyle = "#f6f3ee"; g.fillRect(0, 0, 256, 620);
+    g.fillStyle = f.side; g.fillRect(0, 620 * .358, 256, 620 * .079);
+    g.textAlign = "center";
+    g.fillStyle = f.side === "#cc2a1e" || f.side === "#1d1210" ? "#f6f3ee" : "#0b0809";
+    g.font = '900 36px "Big Shoulders Display", Impact, sans-serif'; g.fillText("OAT MILK", 128, 620 * .41 + 2);
+    g.fillStyle = "#0b0809"; g.font = "400 20px Barlow, sans-serif"; g.fillText("Shake well · 1 L", 128, 560);
+  });
+}
+const fronts = FLAVOURS.map(front), sides = FLAVOURS.map(side);
+const paper = new THREE.MeshStandardMaterial({ color: 0xf6f3ee, roughness: .62, metalness: 0, envMapIntensity: .9 });
+const labelMat = paper.clone(), sideMat = paper.clone();
+labelMat.color.set(0xf8f8f8); labelMat.map = fronts[0]; sideMat.color.set(0xf8f8f8); sideMat.map = sides[0];
+/* printed faces skip filmic tone mapping so the brand red stays red */
+labelMat.toneMapped = sideMat.toneMapped = false; labelMat.envMapIntensity = sideMat.envMapIntensity = .45;
+const body = new THREE.Mesh(new THREE.BoxGeometry(14, 34, 14), [sideMat, sideMat, paper, paper, labelMat, labelMat]);
+body.position.y = -4; carton.add(body);
+const yb = 13, yt = 19.4;
+const roofGeo = new THREE.BufferGeometry();
+const quad = (a, b, c, d) => [a, b, c, a, c, d].flat();
+roofGeo.setAttribute("position", new THREE.Float32BufferAttribute([
+  ...quad([-7, yb, 7], [7, yb, 7], [7, yt, 0], [-7, yt, 0]),
+  ...quad([7, yb, -7], [-7, yb, -7], [-7, yt, 0], [7, yt, 0]),
+  7, yb, 7, 7, yb, -7, 7, yt, 0,
+  -7, yb, -7, -7, yb, 7, -7, yt, 0
+], 3));
+roofGeo.computeVertexNormals();
+carton.add(new THREE.Mesh(roofGeo, paper));
+const fin = new THREE.Mesh(new THREE.BoxGeometry(14.2, 2.2, .7), paper); fin.position.y = yt + 1; carton.add(fin);
+const normal = new THREE.Vector3(0, 7, 6.4).normalize(), up = new THREE.Vector3(0, 1, 0);
+const pivot = () => { const p = new THREE.Group(); p.position.set(0, yb + 6.4 * .45, 3.85); p.quaternion.setFromUnitVectors(up, normal); carton.add(p); return p; };
+const capPivot = pivot();
+const capMat = new THREE.MeshStandardMaterial({ color: 0xcc2a1e, roughness: .45, transparent: true, toneMapped: false, envMapIntensity: .35 });
+const cap = new THREE.Group();
+cap.add(new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.6, 2.4, 40), capMat));
+const ringMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .45 });
+const collar = new THREE.Mesh(new THREE.CylinderGeometry(2.9, 2.9, .5, 40), ringMat); collar.position.y = .2; capPivot.add(collar, cap);
+cap.position.y = 1.2;
+const strawPivot = pivot(), tilt = new THREE.Group(); tilt.rotation.z = -.32; strawPivot.add(tilt);
+const stripes = tex(64, 512, g => {
+  g.fillStyle = "#fff"; g.fillRect(0, 0, 64, 512); g.fillStyle = "#cc2a1e";
+  for (let y = -64; y < 576; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(64, y + 32); g.lineTo(64, y + 60); g.lineTo(0, y + 28); g.fill(); }
+});
+stripes.wrapT = THREE.RepeatWrapping; stripes.repeat.y = 3;
+const straw = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, 18, 24), new THREE.MeshStandardMaterial({ map: stripes, roughness: .45 }));
+straw.position.y = 6; tilt.add(straw); tilt.visible = false;
+const open = { p: 0 };
+gsap.ticker.add(() => {
+  const p = open.p;
+  cap.position.y = 1.2 + 9 * p; cap.rotation.y = 1.2 * Math.PI * p;
+  capMat.opacity = Math.max(0, Math.min(1, 1 - 1.6 * p)); cap.visible = capMat.opacity >= .01;
+  tilt.visible = p > .02; tilt.scale.y = Math.max(.001, p);
+  renderer.render(scene, camera);
+});
+
+/* ── flavour switching ── */
+let slide = 0, current = 0, home = 0, busy = false, entered = false, autoTimer = 0, flyOff = [];
+const label = $(".face .label"), ghost = $(".face .ghost"), face = $(".face");
+function idle() { steps.forEach(s => s.classList.remove("playing")); if (!touch && !mobile && !reduced) steps[((current % 8) + 8) % 8].classList.add("playing"); }
+function buildFlyOff() {
+  flyOff.forEach(t => { if (t.scrollTrigger) t.scrollTrigger.kill(); t.kill(); });
+  flyOff = [];
+  if (mobile || reduced) return;
+  const step = steps[((current % 8) + 8) % 8];
+  [[".half.g", -50, -20], [".half.d", 50, 20]].forEach(([sel, x, rot]) => {
+    flyOff.push(gsap.fromTo($(sel, step), { xPercent: 0, yPercent: 0, rotation: 0 }, { xPercent: x, yPercent: -105, rotation: rot, ease: "none", immediateRender: false,
+      scrollTrigger: { trigger: ".part1", start: "top top", end: "bottom bottom", scrub: true } }));
+  });
+}
+function updateCan(dir) {
+  if (busy) return;
+  busy = true; setTimeout(() => busy = false, 1000);
+  slide = (slide + dir + 4) % 4;
+  const f = FLAVOURS[slide], from = { width: face.offsetWidth, backgroundColor: getComputedStyle(face).backgroundColor };
+  document.body.dataset.flavour = slide;
+  label.textContent = ghost.textContent = f.name;
+  if (!reduced) {
+    face.style.width = "";
+    gsap.from(face, { ...from, duration: .5, ease: "power4.inOut", clearProps: "width,backgroundColor" });
+    gsap.fromTo(label, { autoAlpha: 0 }, { autoAlpha: 1, duration: .2, delay: .2, ease: "power2.in" });
+  }
+  const swap = () => { labelMat.map = fronts[slide]; sideMat.map = sides[slide]; };
+  home -= 45 * dir; current += dir;
+  idle(); buildFlyOff();
+  if (reduced) { swap(); gsap.set(wheel, { rotation: home }); return; }
+  gsap.timeline().to(carton.rotation, { y: .6 * Math.PI * dir, duration: .3, ease: "power2.in" })
+    .to(carton.rotation, { y: 2 * Math.PI * dir, duration: 1.3, ease: "elastic.out(0.34, 0.26)", onComplete: () => { carton.rotation.y = 0; } });
+  gsap.to(carton.position, { x: -3 * dir, duration: .5, yoyo: true, repeat: 1, ease: "power1.inOut" });
+  gsap.delayedCall(.3, swap);
+  gsap.timeline().to(wheel, { rotation: home + 30 * dir, duration: .4, ease: "power2.in" }).to(wheel, { rotation: home, duration: 1.2, ease: "elastic.out(0.34, 0.26)" });
+}
+function arm(ms) {
+  clearTimeout(autoTimer);
+  if (reduced) return;
+  autoTimer = setTimeout(() => {
+    if (!document.hidden && !busy && scrollY <= H * .15) { updateCan(1); arm(3600); } else arm(2000);
+  }, ms);
+}
+$(".heroNext").onclick = () => { updateCan(1); if (entered) arm(3600); };
+$(".heroPrev").onclick = () => { updateCan(-1); if (entered) arm(3600); };
+
+/* ── smooth scroll + header ── */
+let lenis = null;
+if (!touch && !reduced && window.Lenis) {
+  lenis = new window.Lenis({ duration: 1.4, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.stop();
+}
+$$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const t = a.getAttribute("href") === "#top" ? 0 : $("#story");
+  if (lenis) lenis.scrollTo(t); else if (t === 0) scrollTo({ top: 0, behavior: "smooth" }); else t.scrollIntoView({ behavior: "smooth" });
+}));
+let lastY = 0, markHidden = false;
+addEventListener("scroll", () => {
+  const down = scrollY > lastY && scrollY > 40; lastY = scrollY;
+  if (down !== markHidden) { markHidden = down; gsap.to(".mark", { y: down ? -100 : 0, duration: .3, ease: down ? "power3.in" : "power3.out", overwrite: true }); }
+}, { passive: true });
+
+/* ── mouse follow ── */
+if (!touch && !reduced) {
+  const q = (o, k) => gsap.quickTo(o, k, { duration: .6, ease: "power3" });
+  const px = q(groupMouse.position, "x"), py = q(groupMouse.position, "y"), rx = q(groupMouse.rotation, "x"), ry = q(groupMouse.rotation, "y"), rz = q(groupMouse.rotation, "z");
+  addEventListener("mousemove", e => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    px(2 * x); py(-4 * y); ry(x / 2); rx(y * Math.PI / 12); rz(x / 10);
+  });
+}
+
+/* ── scroll scenes ── */
+function bubbles() {
+  if (innerWidth <= 768) return;
+  const svg = $(".bulles"), tip = capPivot.localToWorld(new THREE.Vector3(0, 4, 0)).project(camera);
+  const c = renderer.domElement, x = c.offsetLeft + (tip.x + 1) / 2 * size, y = c.offsetTop + (1 - tip.y) / 2 * size;
+  svg.innerHTML = "";
+  for (let k = 0; k < 9; k++) {
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    dot.setAttribute("r", 4 + Math.random() * 10); dot.setAttribute("cx", x); dot.setAttribute("cy", y); svg.appendChild(dot);
+    gsap.timeline({ delay: .1 + .08 * k })
+      .fromTo(dot, { opacity: 0, scale: .3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, attr: { cx: x + (Math.random() - .5) * 160, cy: y - 90 - Math.random() * 190 }, duration: 1.1 + Math.random() * .9, ease: "power2.out" })
+      .to(dot, { opacity: 0, duration: .35 });
+  }
+}
+function scenes() {
+  const section = $(".sectionCercle");
+  const run = v => section.classList.toggle("run", v);
+  if (mobile) {
+    ScrollTrigger.create({ trigger: section, start: "top bottom", end: "bottom top", onToggle: s => run(s.isActive) });
+    $$(".etapeBenefice .data").forEach(card => gsap.fromTo(card, { yPercent: 40, x: gsap.utils.random(-20, 20), rotation: gsap.utils.random(-5, 5) },
+      { yPercent: 0, x: gsap.utils.random(-20, 20), rotation: gsap.utils.random(-5, 5), ease: "none", scrollTrigger: { trigger: card.parentNode, start: "top bottom", end: "bottom 30%", scrub: true } }));
+    return;
+  }
+  buildFlyOff();
+  gsap.timeline({ defaults: { ease: "power1.inOut" }, scrollTrigger: { trigger: ".part1", start: "top top", end: "bottom bottom", scrub: true } })
+    .to(group.rotation, { x: 1.12 * Math.PI, y: -Math.PI, z: -Math.PI }, 0)
+    .fromTo(holder, { y: 0 }, { y: Math.min(.58 * size + margin, .5 * H - .1 * size), immediateRender: false }, 0)
+    .to(group.position, { z: 20 }, 0)
+    .to(camera.position, { y: 8 }, 0);
+  const away = { start: () => "top+=" + innerHeight + " top", toggleActions: "play none none reverse" };
+  gsap.to(".pillWrap", { yPercent: 260, duration: .4, ease: "power4.in", immediateRender: false, scrollTrigger: { trigger: ".part1", ...away } });
+  gsap.to(".arrows", { xPercent: 220, duration: .4, ease: "power4.in", immediateRender: false, scrollTrigger: { trigger: ".part1", ...away } });
+  gsap.fromTo(".arc", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: section, start: () => "top bottom-=" + .06 * innerWidth, end: "top top", scrub: true } });
+
+  const dist = 1.8 * W;
+  const pin = gsap.to(".ring", { rotation: -130, ease: "power1.inOut", scrollTrigger: { trigger: section, start: "top top", end: "+=" + dist, scrub: true, pin: true, anticipatePin: 1,
+    onToggle: s => run(s.isActive),
+    onEnter: () => { steps.forEach(s => s.classList.remove("playing")); bubbles(); gsap.to(open, { p: 1, duration: .7, delay: .1, ease: "elastic.out(1, 0.75)", overwrite: true }); },
+    onLeaveBack: () => { idle(); gsap.to(open, { p: 0, duration: .5, delay: .1, ease: "power4.in", overwrite: true }); } } });
+  gsap.fromTo(carton.rotation, { y: 0 }, { y: 2 * Math.PI, ease: "power1.inOut", immediateRender: false,
+    scrollTrigger: { trigger: section, start: () => pin.scrollTrigger.start, end: () => pin.scrollTrigger.start + dist, scrub: true } });
+  gsap.to(".allBulles", { x: 0, xPercent: 0, ease: "power1.out", scrollTrigger: { trigger: section, start: () => pin.scrollTrigger.start + dist / 2, end: () => pin.scrollTrigger.start + dist, scrub: true } });
+}
+$$(".cercle").forEach((c, i) => gsap.set(c, { rotation: mobile ? 0 : [0, 25, 50, 75, 100, 130][i] }));
+
+/* the closing words take the palette letter by letter */
+let tint = 0;
+$$(".finale span").forEach(line => {
+  line.innerHTML = [...line.textContent].map(ch => `<b style="color:var(--c${tint++ % 6 + 1})">${ch}</b>`).join("");
+});
+
+/* ── entrance ── */
+const intro = $("#intro"), wipe = $("#wipe");
+function done() {
+  entered = true;
+  document.body.classList.remove("locked");
+  if (lenis) lenis.start();
+  scenes(); ScrollTrigger.refresh();
+  arm(2000);
+}
+if (reduced) {
+  intro.remove(); wipe.remove(); document.body.classList.remove("locked");
+  gsap.set(".pillWrap", { xPercent: -50 }); gsap.set(holder, { xPercent: -50 }); entered = true;
+} else {
+  gsap.set(".header", { yPercent: -100 }); gsap.set(".arrows", { xPercent: 140 }); gsap.set(".pillWrap", { xPercent: -50, yPercent: 260 });
+  gsap.set(holder, { xPercent: -50, y: H });
+
+  /* letters, tags, sparkles */
+  const letters = [];
+  $$(".rainbowDebut>span").forEach(line => {
+    const text = line.textContent; line.textContent = "";
+    [...text].forEach(ch => { const s = document.createElement("span"); s.className = "lettre"; s.textContent = ch === " " ? " " : ch; line.appendChild(s); letters.push(s); });
+  });
+  const rainbow = ["--c1", "--c2", "--c3", "--c4", "--c5", "--c6", "--ink"];
+  letters.forEach((l, i) => {
+    gsap.to(l, { scale: 1, duration: .6, delay: .8 + .07 * i, ease: "elastic.out(2, 0.5)", onStart: () => rainbow.forEach((c, k) => setTimeout(() => l.style.color = `var(${c})`, k * 70)) });
+  });
+  gsap.to(".sideTags span", { autoAlpha: 1, y: 0, yPercent: 0, duration: 1, delay: 1.7, stagger: .1, ease: "elastic.out(0.8, 0.35)" });
+  const stars = $(".innerEtoiles");
+  stars.innerHTML = Array.from({ length: 12 }, (_, i) => i % 3 === 0
+    ? '<svg viewBox="0 0 40 40"><path fill="#0b0809" d="M20 0 C22 14 26 18 40 20 C26 22 22 26 20 40 C18 26 14 22 0 20 C14 18 18 14 20 0Z"/></svg>'
+    : '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#0b0809" stroke-width="2.4"/></svg>').join("");
+  $$("svg", stars).forEach((s, k) => {
+    s.style.left = 10 + Math.random() * 80 + "%"; s.style.top = 10 + Math.random() * 80 + "%";
+    gsap.fromTo(s, { y: 200, rotation: gsap.utils.random(-360, 360), scale: .5, opacity: 0 }, { y: 0, rotation: 0, scale: 1 - Math.random() * .4, opacity: 1, duration: 1.5, delay: 2 + .1 * k, ease: "elastic.out(0.8, 0.35)" });
+  });
+
+  /* flood wipe, then hand off to the hero */
+  const diag = Math.hypot(W, H);
+  [[.5, 1.05, 1.1], [.15, 1, .55], [.85, 1.02, .6], [.32, .78, .45], [.7, .8, .5], [.05, .6, .4], [.95, .55, .42], [.5, .5, .9], [.25, .3, .5], [.78, .25, .55], [.5, .05, .7]].forEach(([x, y, s], k) => {
+    const dot = document.createElement("i"), d = diag * s;
+    dot.style.cssText = `left:${x * W - d / 2}px;top:${y * H - d / 2}px;width:${d}px;height:${d}px`;
+    wipe.appendChild(dot);
+    gsap.to(dot, { scale: 1, duration: .55, delay: 3.4 + .035 * k, ease: "power3.out" });
+  });
+  gsap.delayedCall(4.3, () => {
+    intro.remove();
+    gsap.to(wipe, { autoAlpha: 0, duration: .25, onComplete: () => wipe.remove() });
+    gsap.from(group.rotation, { x: .3 * Math.PI, y: 2 * Math.PI, z: .2 * Math.PI, duration: 1.1, delay: .3, ease: "power2.out" });
+    gsap.to(holder, { y: 0, duration: 1.1, delay: .3, ease: "elastic.out(1, 0.75)", onComplete: done });
+    gsap.from(".introG", { xPercent: -100, rotation: -40, duration: 1.2, delay: .8, ease: "elastic.out(0.8, 0.75)", onStart: idle });
+    gsap.from(".introD", { xPercent: 100, rotation: 40, duration: 1.2, delay: .9, ease: "elastic.out(0.8, 0.75)" });
+    const spring = { duration: .6, delay: 1.1, ease: "elastic.out(1.1, 0.75)" };
+    gsap.to(".header", { yPercent: 0, ...spring }); gsap.to(".arrows", { xPercent: 0, ...spring }); gsap.to(".pillWrap", { yPercent: 0, ...spring });
+  });
+}
+window.__lenis = lenis;
+addEventListener("resize", () => { if (Math.abs(innerWidth - W) > 80) location.reload(); });
+</script>
+</body>
+</html>

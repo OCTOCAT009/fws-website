@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0809">
+<title>Red Sector · Motorsport ad studio, a Forth Worth concept</title>
+<meta name="description" content="A scroll-driven 3D portfolio for a fictional motorsport studio. Designed and built by Forth Worth Studios.">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<style>
+@font-face{font-family:'Big Shoulders Display';font-weight:900;font-display:swap;src:url('../../fonts/BigShouldersDisplay-900-normal-latin.woff2') format('woff2')}
+@font-face{font-family:'Barlow';font-weight:300;font-display:swap;src:url('../../fonts/Barlow-300-normal-latin.woff2') format('woff2')}
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url('../../fonts/Barlow-400-normal-latin.woff2') format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0b0809}
+html.light,html.light body{background:#f5f0e8}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.vx{--bg:#0b0809;--fg:#f5f0e8;--soft:rgba(245,240,232,.74);--mute:rgba(245,240,232,.5);--line:rgba(255,255,255,.12);--glass:rgba(34,28,29,.5);--glass-h:rgba(42,34,35,.86);--shadow:0 18px 50px -18px rgba(0,0,0,.8);
+  --red:#cc2a1e;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.36,.64,1);--gut:clamp(16px,3vw,40px);--brand:clamp(48px,7.4vw,108px);--head:'Big Shoulders Display',Impact,sans-serif;
+  position:relative;overflow:clip;height:calc(100svh + 13*46svh);background:var(--bg);color:var(--fg);font:400 15px/1.4 'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased;color-scheme:dark}
+.vx[data-theme="light"]{--bg:#f5f0e8;--fg:#151112;--soft:rgba(21,17,18,.74);--mute:rgba(21,17,18,.55);--line:rgba(21,17,18,.14);--glass:rgba(255,255,255,.5);--glass-h:rgba(255,255,255,.86);--shadow:0 18px 50px -18px rgba(40,18,20,.35);color-scheme:light}
+.pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:clip}
+.stage{position:absolute;inset:0;cursor:grab;touch-action:pan-y;outline:0;-webkit-user-select:none;user-select:none}
+.stage.over{cursor:pointer}.stage.down{cursor:grabbing}
+.stage canvas{display:block;width:100%;height:100%}
+.stage:focus-visible::after{content:"";position:absolute;inset:10px;border:2px solid var(--fg);border-radius:22px;pointer-events:none}
+@keyframes vx-in{from{opacity:0;translate:0 12px}}
+
+.top{position:absolute;top:0;left:0;right:0;padding:22px var(--gut);display:grid;grid-template-columns:1fr auto;align-items:start;pointer-events:none;z-index:3}
+.top>*{animation:vx-in .9s var(--ease) backwards}.top .tag{animation-delay:.08s}.top .nav{animation-delay:.16s}
+.top a,.top button{pointer-events:auto}
+.word{justify-self:start;font:900 clamp(28px,2.6vw,38px)/1 var(--head);text-transform:uppercase;letter-spacing:-.005em}
+.word em{font-style:normal;color:var(--red)}
+.tag{grid-column:1;font-size:13px;color:var(--mute);margin-top:6px}
+.nav{grid-column:2;grid-row:1/span 2;display:flex;gap:6px;position:relative}
+.pill{height:38px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(14px) saturate(1.4);font-size:14px;display:flex;align-items:center;gap:6px;transition:background .2s,transform .18s var(--ease),opacity .3s,translate .3s var(--ease);white-space:nowrap}
+.pill:hover,.pill[aria-expanded="true"]{background:var(--glass-h)}
+.pill:active{transform:scale(.95)}
+.pill sup{font-size:10px;color:var(--mute);font-variant-numeric:tabular-nums}
+.round{width:38px;padding:0;justify-content:center;position:relative}
+.round svg{position:absolute;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;transition:transform .5s var(--spring),opacity .25s var(--ease)}
+.vx[data-theme="dark"] .sun{transform:rotate(90deg) scale(.5);opacity:0}
+.vx[data-theme="light"] .moon{transform:rotate(-70deg) scale(.5);opacity:0}
+.fws{background:var(--red);border-color:var(--red);color:#fff}.fws:hover{background:#e0382b}
+.fws img{height:13px;width:auto;filter:brightness(0) invert(1)}
+.pop{position:absolute;top:46px;right:0;width:min(320px,100vw - 32px);padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--glass-h);backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--shadow);transform-origin:calc(100% - 40px) 0;opacity:0;transform:translateY(-4px) scale(.94);visibility:hidden;pointer-events:none;transition:opacity .18s var(--ease),transform .22s var(--ease),visibility 0s .22s}
+.pop.on{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .18s var(--ease),transform .22s var(--ease)}
+.pop>*{opacity:0;translate:0 6px;transition:opacity .2s,translate .3s var(--ease)}
+.pop.on>*{opacity:1;translate:0 0}.pop.on>:nth-child(2){transition-delay:.04s}.pop.on>:nth-child(3){transition-delay:.08s}
+.pop p{font-size:14px;line-height:1.5;color:var(--soft);margin-bottom:14px}
+.copy{width:100%;height:44px;border:1px solid var(--line);border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 16px;font-size:13px}
+.copy svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.copy .a,.copy .b{transition:opacity .15s}.copy .b{opacity:0;stroke-dasharray:18;stroke-dashoffset:18}
+.copy.done .a{opacity:0}.copy.done .b{opacity:1;stroke-dashoffset:0;transition:opacity .15s,stroke-dashoffset .35s .05s}
+.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13px;color:var(--mute)}.links a:hover{color:var(--fg)}
+
+.cap{position:absolute;left:var(--gut);bottom:clamp(22px,4.5vh,44px);width:min(680px,62vw);pointer-events:none;z-index:2;transition:opacity .3s,translate .3s var(--ease)}
+.cap>*{animation:vx-in 1s var(--ease) .35s backwards}
+.count{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;margin-bottom:14px}
+.roll{display:block;height:1.3em;overflow:hidden}.roll>span{display:block;transition:transform .55s var(--ease)}.roll b{display:block;height:1.3em;line-height:1.3;font-weight:400}
+.stack{position:relative}
+.stack>*{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(42%);transition:opacity .3s var(--ease),transform .6s var(--ease);white-space:nowrap}
+.stack>.before{transform:translateY(-42%)}
+.stack>.on{opacity:1;transform:none;transition-delay:.06s}
+.metas{height:22px;color:var(--soft)}
+.hint{font-size:13px;margin-top:12px;transition:opacity .5s}.hint.gone{opacity:0}
+.titles{margin-top:clamp(22px,4.6vh,46px);height:calc(var(--brand)*1.02)}
+.titles h2{display:flex;align-items:center;gap:.2em;font:900 var(--brand)/.98 var(--head);text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 2px 30px color-mix(in srgb,var(--bg) 70%,transparent)}
+.titles h2 i{width:.2em;height:.2em;border-radius:50%;flex:none}
+
+.meter{position:absolute;right:calc(var(--gut) - 6px);top:calc(50% - 210px);display:flex;gap:8px;z-index:2;animation:vx-in 1s var(--ease) .45s backwards;transition:opacity .3s,translate .3s var(--ease)}
+.ticks{display:flex;flex-direction:column}
+.tick{width:26px;height:30px;position:relative}
+.tick::before{content:"";position:absolute;right:6px;top:7px;width:2px;height:17px;border-radius:2px;background:var(--fg);opacity:.25;transition:transform .3s var(--spring),opacity .3s,background .3s}
+.tick:hover::before{transform:scaleX(1.6);opacity:.6}
+.tick.on::before{transform:scaleX(1.6);opacity:1;background:var(--c)}
+.tick span{position:absolute;right:30px;top:4px;background:var(--fg);color:var(--bg);font-size:12px;padding:3px 9px;border-radius:8px;white-space:nowrap;opacity:0;translate:4px 0;pointer-events:none;transition:opacity .15s,translate .15s}
+.tick:hover span,.tick:focus-visible span{opacity:1;translate:0 0}
+.bar{width:1px;height:420px;background:var(--line)}.bar i{display:block;width:100%;height:100%;background:var(--fg);transform-origin:0 0;transform:scaleY(var(--fill,0))}
+
+.follow{position:fixed;left:0;top:0;pointer-events:none;z-index:6}
+.follow>span{display:flex;align-items:center;gap:7px;margin:18px 0 0 18px;background:var(--fg);color:var(--bg);font-size:13px;padding:8px 13px 8px 10px;border-radius:999px;box-shadow:var(--shadow);white-space:nowrap;opacity:0;transform:scale(.6);transition:opacity .16s,transform .24s var(--spring)}
+.follow.on>span{opacity:1;transform:none}
+.follow i{width:8px;height:8px;border-radius:50%}.follow small{font-size:13px;opacity:.55}
+@media (hover:none){.follow{display:none}}
+
+.case{position:absolute;inset:0;z-index:4;pointer-events:none}
+.case.on{pointer-events:auto}
+.slot{position:absolute;left:clamp(16px,4vw,72px);right:calc(min(420px,max(34vw,300px)) + var(--gut) + clamp(24px,4vw,72px));top:104px;bottom:80px;pointer-events:none}
+.panel{position:absolute;right:var(--gut);top:104px;bottom:80px;width:min(420px,max(34vw,300px));display:flex;flex-direction:column;justify-content:safe center;overflow:auto;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}
+.case.on .panel{opacity:1;visibility:visible;transition:opacity .22s}
+.panel>*{flex:none;opacity:0;translate:0 16px}
+.panel.in>*{opacity:1;translate:0 0;transition:opacity .75s var(--ease),translate .75s var(--ease);transition-delay:calc(var(--i)*55ms + .42s)}
+.kicker{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}.kicker i{width:8px;height:8px;border-radius:50%}
+.panel h3{font:900 clamp(46px,5.4vw,86px)/.94 var(--head);text-transform:uppercase;margin:14px 0 4px}
+.panel h4{font-size:21px;font-weight:400}
+.panel .text{font-size:15px;line-height:1.55;color:var(--soft);max-width:40ch;margin-top:18px;font-weight:300}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--line);margin-top:26px;padding-top:20px}
+.stats b{display:block;font:900 40px/1 var(--head);font-variant-numeric:tabular-nums}.stats span{font-size:13px;color:var(--mute)}
+.facts{margin-top:20px;font-size:14px}.facts div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:10px 0}.facts dt{color:var(--mute)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.solid{height:46px;padding:0 20px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:14px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.solid i{font-style:normal;transition:transform .3s var(--spring)}.solid:hover i{transform:translate(2px,-2px)}
+.glass{border:1px solid var(--line);border-radius:50%;background:var(--glass);backdrop-filter:blur(14px);display:grid;place-items:center}
+.glass:hover{background:var(--glass-h)}
+.glass svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.arrow{width:46px;height:46px}
+.close{position:absolute;right:var(--gut);top:18px;width:42px;height:42px;opacity:0;visibility:hidden;transform:scale(.8) rotate(-45deg);transition:transform .35s var(--spring),opacity .2s,visibility 0s .35s}
+.case.on .close{opacity:1;visibility:visible;transform:none;transition:transform .35s var(--spring) .3s,opacity .2s .3s}
+
+.vx.casing .nav{opacity:0;translate:0 -8px;pointer-events:none}.vx.casing .nav *{pointer-events:none}
+.vx.casing .cap{opacity:0;translate:0 8px}.vx.casing .meter{opacity:0;translate:8px 0;pointer-events:none}
+.vx.indexing .cap{opacity:0}
+
+.index{position:absolute;left:var(--gut);top:96px;bottom:clamp(22px,4.5vh,44px);width:min(480px,100% - 2*var(--gut));display:flex;flex-direction:column;justify-content:flex-end;z-index:4;pointer-events:none;visibility:hidden;transition:visibility 0s .35s}
+.index.on{visibility:visible;transition:none}
+.ix-list{list-style:none;min-height:0;overflow:auto;padding:10px 22px;border-radius:22px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(24px) saturate(1.4);box-shadow:var(--shadow);transform-origin:0 100%;opacity:0;transform:translateY(10px) scale(.97);transition:opacity .2s,transform .35s var(--ease)}
+.index.on .ix-list{opacity:1;transform:none;pointer-events:auto}
+.ix-list li{opacity:0;translate:0 8px}.index.on li{opacity:1;translate:0 0;transition:opacity .25s,translate .35s var(--ease);transition-delay:calc(var(--i)*18ms + 60ms)}
+.ix-list li+li{border-top:1px solid var(--line)}
+.ix-list button{width:100%;display:grid;grid-template-columns:24px 9px auto 1fr auto;gap:12px;align-items:center;padding:10px 0;font-size:16px;color:var(--mute);text-align:left}
+.ix-list button:hover,.ix-list button:focus-visible,.ix-list .on button{color:var(--fg)}
+.ix-list .n,.ix-list .y{font-size:12px;font-variant-numeric:tabular-nums}
+.ix-list .d{width:9px;height:9px;border-radius:50%;transition:transform .3s var(--spring)}.ix-list button:hover .d,.ix-list .on .d{transform:scale(1.35)}
+.ix-list strong{font:900 18px/1 var(--head);text-transform:uppercase;transition:translate .3s var(--ease)}.ix-list button:hover strong{translate:4px 0}
+.ix-list .t{font-size:14px;opacity:.8;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+.flat{position:absolute;inset:0;display:flex;gap:16px;align-items:center;overflow-x:auto;padding:0 var(--gut);scroll-snap-type:x mandatory}
+.flat button{flex:none;width:min(60vw,420px);scroll-snap-align:center}.flat canvas{width:100%;height:auto;border-radius:16px;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:1100px){.fws span{display:none}}
+@media (max-width:760px){
+  .vx{--brand:clamp(40px,13vw,62px)}
+  .top{padding-top:18px}.word{font-size:24px;align-self:center}
+  .tag{grid-column:1/-1;grid-row:2;font-size:12px;white-space:nowrap}
+  .nav{grid-row:1;gap:4px}.pill{height:36px;font-size:13px;padding:0 11px}.round,.fws{width:36px;padding:0;justify-content:center}.fws img{height:11px}
+  .pop{top:44px}
+  .cap{width:auto;right:var(--gut);bottom:46px}.count{font-size:13px;margin-bottom:8px}
+  .metas{height:40px;font-size:14px}.metas>*{white-space:normal}.hint{display:none}.titles{margin-top:10px}
+  .meter{left:var(--gut);right:var(--gut);top:auto;bottom:22px;display:block}.ticks{display:none}.bar{width:100%;height:1px}.bar i{transform:scaleX(var(--fill,0))}
+  .slot{left:var(--gut);right:var(--gut);top:88px;bottom:auto;height:calc((100vw - 2*var(--gut))/1.6)}
+  .panel{left:var(--gut);width:auto;top:calc(100px + (100vw - 2*var(--gut))/1.6);bottom:0;justify-content:flex-start;padding:8px 0 32px}
+  .panel h3{font-size:46px}.panel h4{font-size:17px}.panel .text{font-size:14px}.stats b{font-size:32px}
+  .close{top:16px}
+  .index{top:80px}.ix-list{padding:6px 16px}.ix-list button{grid-template-columns:24px 9px 1fr auto}.ix-list .t{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<main class="vx" data-theme="dark" style="--n:14">
+<h1 class="sr">Red Sector, a fictional motorsport ad studio: a concept by Forth Worth Studios</h1>
+<div class="pin">
+  <div class="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="14 campaigns. Scroll or use the arrow keys to move through them, Enter to open the one in front."></div>
+
+  <header class="top">
+    <a class="word" href="./">Red <em>Sector</em></a>
+    <p class="tag">Motorsport ad studio, Delhi</p>
+    <nav class="nav">
+      <button class="pill round" id="theme" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 20 20"><path d="M15.6 12.4A6.2 6.2 0 0 1 7.6 4.4a6.2 6.2 0 1 0 8 8Z"/></svg>
+      </button>
+      <button class="pill" id="ixBtn" aria-expanded="false">Index <sup>14</sup></button>
+      <button class="pill" id="ctBtn" aria-expanded="false">Contact</button>
+      <a class="pill fws" href="/portfolio" aria-label="Concept by Forth Worth Studios"><img src="../../logo.png" alt=""><span>Concept by Forth Worth</span></a>
+      <div class="pop" id="pop">
+        <p>We make race campaigns people stop to watch. Red Sector is a concept by Forth Worth Studios: the campaigns and figures here are invented.</p>
+        <button class="copy" id="copy"><span>hello@forthworthstudios.space</span><svg viewBox="0 0 20 20"><g class="a"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 4.5H6a2 2 0 0 0-2 2v7"/></g><path class="b" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button>
+        <div class="links"><a href="../../contact.html">Start a project</a><a href="https://instagram.com/forthworth.studios" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/company/forth-worth-studios/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+        <span class="sr" aria-live="polite" id="copied"></span>
+      </div>
+    </nav>
+  </header>
+
+  <div class="cap">
+    <p class="count"><span class="roll"><span id="roll"></span></span><span>/ 14</span></p>
+    <div class="stack metas" id="metas"></div>
+    <p class="hint" id="hint">Scroll to travel · click a card to open</p>
+    <div class="stack titles" id="titles"></div>
+  </div>
+
+  <div class="meter"><div class="ticks" id="ticks"></div><div class="bar"><i></i></div></div>
+  <div class="follow" aria-hidden="true"><span><i></i><b></b><small>View</small></span></div>
+
+  <div class="case" role="dialog" aria-modal="true" aria-label="Case study" inert>
+    <div class="slot"></div>
+    <div class="panel"></div>
+    <button class="glass close" aria-label="Close case study"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+  </div>
+
+  <div class="index" role="dialog" aria-label="Index of campaigns" inert><ol class="ix-list"></ol></div>
+</div>
+</main>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module">
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pad = n => String(n).padStart(2, "0");
+
+/* ── the campaigns ── */
+const U = "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261210_";
+const photo = id => U + id + ".png&w=1400&q=85";
+const C = (brand, title, head, layout, color, ink, fy, role, channels, year, stats, text, img, dot) =>
+  ({ brand, title, head: head.split("/"), layout, color, ink, fy, role, channels, year, stats, text, img: photo(img), dot: dot || (color === "#f5f0e8" || color === "#e8e2da" ? "#cc2a1e" : color) });   /* pale cards get a red dot so it shows in light mode */
+const DATA = [
+  C("After Dark", "Brake Last, Turn First", "Brake last,/turn first.", "band", "#cc2a1e", "#fff3f1", .55, "Race campaign", "TV · Digital · OOH", 2026, [["+42%", "ticket sales"], ["1", "wet night shoot"]], "A night-race launch shot in one wet session. Every frame was lit by the circuit's own floodlights and the car's tail lights, nothing else.", "103550_87807193-0fab-4742-b4f7-923833265392"),
+  C("Red Thread", "One Line, All Night", "One line,/all night.", "full", "#ff5a45", "#fff6f0", .6, "Series film, stills", "Film · Social · OOH", 2026, [["9M", "film views"], ["30 s", "per exposure"]], "A night series told only in light. Thirty-second exposures turn every lap into one red line across the city.", "103610_5d11ee19-9499-4179-90fc-1413a5efc8ba"),
+  C("Last Lap", "The One They Remember", "Last lap/counts most", "side", "#f5f0e8", "#141414", .4, "Brand platform", "OOH · Print · Social", 2026, [["18k", "new members"], ["+27%", "renewals"]], "A members' club for amateur racers. One flag, one idea: the last lap is the one people remember.", "103607_548f6621-24b2-4d58-b632-ad355220074b"),
+  C("Shift Rig", "Real Wheel, Real Feel", "Real wheel,/real feel.", "band", "#a49c97", "#0b0809", .45, "Product launch, CGI", "Digital · Retail · Social", 2025, [["2", "days to sell out"], ["4.9", "average rating"]], "Launch campaign for a sim-racing wheel built like the real thing. We filmed it in a real cockpit and never told anyone which was which.", "103603_e0ef6452-7d30-4d20-ad53-7508a7bab5bf"),
+  C("Hot Rubber", "Heat Sticks Best", "Heat/sticks best.", "full", "#8f1d14", "#fff1f0", .45, "Campaign, OOH", "OOH · Print · Retail", 2025, [["+31%", "season sales"], ["600", "garage posters"]], "Tyres sold the honest way: stacked, scuffed and shot after a full race weekend, with the rubber still warm.", "103559_56e5d0e1-0ef8-4705-a4d9-78c8dbbfac67"),
+  C("Garage Nine", "One Roof, One Team", "One/team.", "side", "#241719", "#ffeeee", .5, "Team identity", "Film · Social · Print", 2025, [["3×", "sponsor enquiries"], ["1", "garage"]], "A new identity for a privateer team that works out of one garage. The car stays under its cover until the lights go out.", "103613_2dad73ed-2d8b-44aa-a248-9b17ed03f6bc", "#8a3b36"),
+  C("Iron Lid", "Wear It Like Armour", "Wear it/like armour.", "band", "#e8e2da", "#141414", .4, "Product film, stills", "TV · Digital · Retail", 2025, [["12M", "impressions"], ["9", "months of testing"]], "A helmet launch filmed like a portrait. Rim light, a quiet workbench and a shell that took nine months to get right.", "103556_66fe5b44-a84d-4105-859f-7d5cdcc89421"),
+  C("Dust Stage", "Mud Has No Lines", "Mud has/no lines.", "full", "#6e1612", "#fff1ee", .5, "Rally campaign", "Film · OOH · Social", 2024, [["+58%", "spectators"], ["14", "forest stages"]], "A rally series sold on the one thing the track can't give you: weather, dust and a forest stage at golden hour.", "103615_a2bbd679-09fc-4324-b160-cc8f03da5fde"),
+  C("Cub Kart", "Little Kart, Big Nerve", "Little kart,/big nerve", "side", "#e0402f", "#fff6f0", .55, "Campaign, stills", "OOH · Social", 2024, [["2.1k", "new juniors"], ["+40%", "weekend bookings"]], "A karting school for kids who already know every racing line. Shot at track level, where the drivers sit.", "103619_7c4b6eb1-5b11-47ec-926f-5cd2b0c31bc0"),
+  C("Scarlet 62", "Same Soul, Fresh Lap", "Same soul,/fresh lap.", "band", "#8f8884", "#0b0809", .55, "Heritage film", "Film · Print · Events", 2024, [["640k", "film views"], ["62", "years later"]], "A restored 1962 roadster brought back to the paddock it raced from. Shot on film, in the morning, with the doors open.", "103621_c9ec1a28-4ac5-4385-b0c3-02acaf769155"),
+  C("Five Reds", "Hold, Hold, Go", "Hold, hold,/go.", "full", "#cc2a1e", "#fff3f1", .35, "Season opener", "TV · Cinema · OOH", 2023, [["21M", "live viewers"], ["5", "seconds of silence"]], "The season opener told in the five seconds before the start. Five red lights, one empty grid and a stadium holding its breath.", "103624_6c529109-b869-4a9e-8a79-9940eb36a9d8"),
+  C("White Heat", "Brake Harder", "Brake/harder", "side", "#f5f0e8", "#8f1d14", .5, "Product campaign", "Print · Digital", 2023, [["+36%", "dealer orders"], ["900°", "disc temperature"]], "Carbon brakes photographed at working temperature. We waited for the disc to glow, then had four seconds to shoot.", "103631_95849c33-33f8-4b00-95df-c694e8d67d8e"),
+  C("Dune Nine", "Drive Until Dusk", "Drive till/the dusk.", "band", "#c8553d", "#fff4ee", .5, "Rally raid film", "Film · OOH · Social", 2023, [["7", "days in the dunes"], ["3M", "organic views"]], "Seven days, one truck and a desert that rewrites the route every night. The film is cut from 40 hours of onboard footage.", "103634_fc54e337-e03a-4486-91ae-ee19bd8e3167"),
+  C("Pit Board", "Box This Lap", "Box,/box this lap.", "full", "#5a1410", "#ffedeb", .5, "Podcast identity", "Audio · Social · OOH", 2023, [["480k", "weekly listeners"], ["+64%", "subscribers"]], "An identity for a race-strategy podcast. Every poster is a blank pit board, filled in live by listeners on race day.", "103636_540ca6b3-615b-4d3a-a0ec-05344061293f", "#a5342b")
+];
+const N = DATA.length;
+
+/* ── card art ── */
+const HEAD = '"Big Shoulders Display", Impact, sans-serif';
+const rrect = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+function cover(g, img, x, y, w, h, fy, r) {
+  g.save(); rrect(g, x, y, w, h, r); g.clip();
+  if (img) {
+    const s = Math.max(w / img.width, h / img.height), sw = w / s, sh = h / s;
+    g.drawImage(img, (img.width - sw) / 2, (img.height - sh) * fy, sw, sh, x, y, w, h);
+  } else { g.fillStyle = "rgba(0,0,0,.28)"; g.fillRect(x, y, w, h); }
+  g.restore();
+}
+function fit(g, lines, size, max) {
+  do { g.font = `900 ${size}px ${HEAD}`; size -= 2; } while (size > 20 && lines.some(l => g.measureText(l).width > max));
+  return size + 2;
+}
+function brandPill(g, d, x, y, size, ink, hole) {   /* right-aligned at x, centred on y */
+  g.font = `900 ${size}px ${HEAD}`; g.textAlign = "right"; g.textBaseline = "middle";
+  const name = d.brand.toUpperCase(), w = g.measureText(name).width, r = size * .36, cx = x - w - r - 10;
+  g.fillStyle = ink; g.fillText(name, x, y + 2);
+  g.beginPath(); g.arc(cx, y, r, 0, 7); g.fill();
+  g.fillStyle = hole; g.beginPath(); g.arc(cx, y, r * .42, 0, 7); g.fill();
+}
+function drawArt(canvas, d, img) {
+  const g = canvas.getContext("2d"), W = 1024, H = 640, m = 30;
+  g.fillStyle = d.color; g.fillRect(0, 0, W, H);
+  g.textAlign = "left"; g.textBaseline = "alphabetic";
+  const upper = d.head.map(l => l.toUpperCase());
+  if (d.layout === "band") {
+    cover(g, img, m, 168, W - 2 * m, H - 168 - m, d.fy, 20);
+    const s = fit(g, upper, 74, 640), lh = s * .94, top = 84 - (upper.length * lh) / 2;
+    g.fillStyle = d.ink; g.textAlign = "left"; g.textBaseline = "middle";
+    upper.forEach((l, i) => g.fillText(l, 42, top + lh * (i + .5) + 3));
+    brandPill(g, d, W - 40, 64, 40, d.ink, d.color);
+  } else if (d.layout === "side") {
+    cover(g, img, 250, m, W - 250 - m, H - 2 * m, d.fy, 20);
+    g.save(); g.translate(38, 606); g.rotate(-Math.PI / 2);
+    const s = fit(g, upper, 122, 575);
+    g.fillStyle = d.ink; g.textAlign = "left"; g.textBaseline = "top";
+    upper.forEach((l, i) => g.fillText(l, 0, i * s * .88));
+    g.restore();
+    brandPill(g, d, W - 56, 74, 34, "#fff", "#b3271d");
+  } else {
+    cover(g, img, 18, 18, W - 36, H - 36, d.fy, 22);
+    const shade = g.createLinearGradient(0, H * .38, 0, H - 18);
+    shade.addColorStop(0, "rgba(0,0,0,0)"); shade.addColorStop(1, "rgba(0,0,0,.66)");
+    g.save(); rrect(g, 18, 18, W - 36, H - 36, 22); g.clip(); g.fillStyle = shade; g.fillRect(0, 0, W, H); g.restore();
+    const s = fit(g, upper, 84, 880), lh = s * .92;
+    g.fillStyle = "#fff"; g.textAlign = "left"; g.textBaseline = "alphabetic";
+    upper.forEach((l, i) => g.fillText(l, 58, H - 62 - (upper.length - 1 - i) * lh));
+    g.font = `900 32px ${HEAD}`;
+    const w = g.measureText(d.brand.toUpperCase()).width + 70;
+    g.fillStyle = d.color; rrect(g, W - 40 - w, 40, w, 54, 27); g.fill();
+    brandPill(g, d, W - 58, 67, 32, d.ink, d.color);
+  }
+}
+const canvases = DATA.map(() => { const c = document.createElement("canvas"); c.width = 1024; c.height = 640; return c; });
+
+/* ── interface ── */
+const vx = $(".vx"), pin = $(".pin"), stage = $(".stage"), caseEl = $(".case"), panel = $(".panel"), slot = $(".slot"),
+  index = $(".index"), list = $(".ix-list"), pop = $("#pop"), ixBtn = $("#ixBtn"), ctBtn = $("#ctBtn"), follow = $(".follow"), bar = $(".bar i");
+const add = (parent, tag, html) => { const el = document.createElement(tag); el.innerHTML = html; parent.appendChild(el); return el; };
+DATA.forEach((d, i) => {
+  add($("#roll"), "b", pad(i + 1));
+  add($("#metas"), "p", `${d.role} · ${d.channels} · ${d.year}`);
+  add($("#titles"), "h2", `<i style="background:${d.dot}"></i>${d.brand}`);
+  const tick = add($("#ticks"), "button", `<span>${d.brand}</span>`);
+  tick.className = "tick"; tick.style.setProperty("--c", d.dot); tick.setAttribute("aria-label", d.brand);
+  tick.onclick = () => goTo(i);
+  const li = add(list, "li", `<button><span class="n">${pad(i + 1)}</span><span class="d" style="background:${d.dot}"></span><strong>${d.brand}</strong><span class="t">${d.title}</span><span class="y">${d.year}</span></button>`);
+  li.style.setProperty("--i", i);
+  const b = li.firstChild;
+  b.onpointerenter = e => { if (e.pointerType === "mouse") goTo(i); };
+  b.onfocus = () => { if (b.matches(":focus-visible")) goTo(i); };
+  b.onclick = () => { setIndex(false); openCase(i); };
+});
+
+let current = -1, openAt = -1, rig = null;
+function setCurrent(i) {
+  if (i === current) return;
+  current = i;
+  $("#roll").style.transform = `translateY(${-i * 1.3}em)`;
+  [$("#metas"), $("#titles")].forEach(s => [...s.children].forEach((el, j) => { el.classList.toggle("on", j === i); el.classList.toggle("before", j < i); el.setAttribute("aria-hidden", j !== i); }));
+  $$(".tick").forEach((t, j) => t.classList.toggle("on", j === i));
+  [...list.children].forEach((li, j) => li.classList.toggle("on", j === i));
+}
+setCurrent(0);
+
+/* ── scroll runway ── */
+const span = () => Math.max(1, vx.offsetHeight - pin.offsetHeight);
+const progress = () => clamp(-vx.getBoundingClientRect().top / span(), 0, 1) * (N - 1);
+const goTo = (i, behavior) => scrollTo({ top: vx.offsetTop + i / (N - 1) * span(), behavior: behavior || (reduced ? "instant" : "smooth") });
+let snapTimer = 0, wheelSum = 0, wheelLock = 0, step = null;
+addEventListener("scroll", () => {
+  if (progress() > (N - 1) * .05 / (N - 1)) $("#hint").classList.add("gone");
+  clearTimeout(snapTimer);
+  snapTimer = setTimeout(() => {
+    const p = progress(), r = vx.getBoundingClientRect();
+    if (openAt < 0 && !index.classList.contains("on") && r.top <= 0 && r.bottom >= innerHeight && Math.abs(p - Math.round(p)) > .01) goTo(Math.round(p));
+  }, 170);
+}, { passive: true });
+/* one wheel notch moves one card */
+addEventListener("wheel", e => {
+  if (openAt >= 0 || index.classList.contains("on")) { if (!e.target.closest(".panel, .ix-list")) e.preventDefault(); return; }
+  if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  const dir = Math.sign(e.deltaY), p = progress(), now = performance.now();
+  if (!dir || (dir < 0 && p <= .01) || (dir > 0 && p >= N - 1.01)) return;
+  e.preventDefault();
+  wheelSum += e.deltaY * (e.deltaMode === 1 ? 40 : 1);
+  if (now < wheelLock || Math.abs(wheelSum) < 40) return;
+  const from = step !== null && now < wheelLock + 400 ? step : Math.round(p);
+  step = clamp(from + Math.sign(wheelSum), 0, N - 1);
+  wheelSum = 0; wheelLock = now + 360;
+  goTo(step);
+}, { passive: false });
+addEventListener("touchmove", e => { if ((openAt >= 0 || index.classList.contains("on")) && !e.target.closest(".panel, .ix-list")) e.preventDefault(); }, { passive: false });
+
+/* ── theme, index, contact ── */
+let light = false;
+function setTheme(t) {
+  light = t === "light";
+  vx.dataset.theme = t;
+  document.documentElement.classList.toggle("light", light);
+  $('meta[name="theme-color"]').content = light ? "#f5f0e8" : "#0b0809";
+  try { localStorage.setItem("rw-theme", t); } catch {}
+  if (rig) rig.theme();
+}
+$("#theme").onclick = () => setTheme(light ? "dark" : "light");
+function setIndex(on) {
+  index.classList.toggle("on", on); index.inert = !on; vx.classList.toggle("indexing", on); ixBtn.setAttribute("aria-expanded", on);
+  if (on) { setPop(false); list.scrollTop = 0; }
+}
+function setPop(on) {
+  pop.classList.toggle("on", on); pop.inert = !on; ctBtn.setAttribute("aria-expanded", on);
+  if (on) setIndex(false);
+}
+setPop(false);
+ixBtn.onclick = () => setIndex(!index.classList.contains("on"));
+ctBtn.onclick = () => setPop(!pop.classList.contains("on"));
+addEventListener("pointerdown", e => {
+  if (!e.target.closest("#pop, #ctBtn")) setPop(false);
+  if (!e.target.closest(".ix-list, #ixBtn")) setIndex(false);
+});
+let copyTimer;
+$("#copy").onclick = async () => {
+  try { await navigator.clipboard.writeText("hello@forthworthstudios.space"); } catch { return; }
+  $("#copy").classList.add("done"); $("#copied").textContent = "Email copied";
+  clearTimeout(copyTimer); copyTimer = setTimeout(() => { $("#copy").classList.remove("done"); $("#copied").textContent = ""; }, 1800);
+};
+
+/* ── case study ── */
+const chevron = d => `<svg viewBox="0 0 20 20"><path d="${d}"/></svg>`;
+let returnFocus = null;
+function fill(i) {
+  const d = DATA[i];
+  panel.classList.remove("in");
+  panel.innerHTML = [
+    `<p class="kicker"><i style="background:${d.dot}"></i>Case ${pad(i + 1)} / ${N} · ${d.year}</p>`,
+    `<h3>${d.brand}</h3>`, `<h4>${d.title}</h4>`, `<p class="text">${d.text}</p>`,
+    `<div class="stats">${d.stats.map(s => `<div><b data-v="${s[0]}">${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>`,
+    `<dl class="facts"><div><dt>Role</dt><dd>${d.role}</dd></div><div><dt>Channels</dt><dd>${d.channels}</dd></div></dl>`,
+    `<div class="actions"><a class="solid" href="../../contact.html">Start one like this <i>↗</i></a><button class="glass arrow" data-step="-1" aria-label="Previous case">${chevron("M12 5l-5 5 5 5")}</button><button class="glass arrow" data-step="1" aria-label="Next case">${chevron("M8 5l5 5-5 5")}</button></div>`
+  ].join("");
+  [...panel.children].forEach((c, k) => c.style.setProperty("--i", k));
+  panel.scrollTop = 0;
+  void panel.offsetWidth;
+  panel.classList.add("in");
+  $$("[data-v]", panel).forEach(b => {
+    const m = b.dataset.v.match(/^([^0-9]*)([0-9]+(?:\.[0-9]+)?)(.*)$/);
+    if (!m || reduced) return;
+    const end = +m[2], dec = (m[2].split(".")[1] || "").length, t0 = performance.now() + 420;
+    const tick = now => {
+      const t = clamp((now - t0) / 900, 0, 1);
+      b.textContent = m[1] + (end * (1 - (1 - t) ** 3)).toFixed(dec) + m[3];
+      if (t < 1 && b.isConnected) requestAnimationFrame(tick);
+    };
+    tick(performance.now());
+  });
+}
+function openCase(i) {
+  const was = openAt;
+  if (was < 0) returnFocus = document.activeElement;
+  openAt = i;
+  setPop(false); setIndex(false);
+  goTo(i, "instant");
+  fill(i);
+  caseEl.inert = false; caseEl.classList.add("on"); vx.classList.add("casing"); follow.classList.remove("on");
+  if (rig) rig.fly(was, i);
+  if (was < 0) setTimeout(() => $(".close").focus({ preventScroll: true }), 360);
+}
+function closeCase() {
+  if (openAt < 0) return;
+  const was = openAt;
+  openAt = -1;
+  caseEl.classList.remove("on"); caseEl.inert = true; vx.classList.remove("casing");
+  if (rig) rig.fly(was, -1);
+  if (returnFocus && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
+}
+const stepCase = d => openCase((openAt + d + N) % N);
+caseEl.addEventListener("click", e => {
+  const s = e.target.closest("[data-step]");
+  if (s) stepCase(+s.dataset.step);
+  else if (e.target === caseEl || e.target.closest(".close")) closeCase();
+});
+addEventListener("keydown", e => {
+  if (e.key === "Escape") { setPop(false); setIndex(false); closeCase(); return; }
+  if (openAt >= 0) {
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); stepCase(1); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); stepCase(-1); }
+    return;
+  }
+  if (document.activeElement !== stage) return;
+  const at = Math.round(progress());
+  const to = { ArrowDown: at + 1, ArrowRight: at + 1, PageDown: at + 1, ArrowUp: at - 1, ArrowLeft: at - 1, PageUp: at - 1, Home: 0, End: N - 1 }[e.key];
+  if (to !== undefined) { e.preventDefault(); goTo(clamp(to, 0, N - 1)); }
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCase(current); }
+});
+
+/* ── pointer: hover pill, drag to scroll, click to open ── */
+const ptr = { x: 0, y: 0, nx: 0, ny: 0, mouse: false, down: false, moved: 0, lx: 0, ly: 0 };
+let fx = 0, fy = 0;
+pin.addEventListener("pointermove", e => {
+  const r = pin.getBoundingClientRect();
+  ptr.x = e.clientX; ptr.y = e.clientY; ptr.mouse = e.pointerType === "mouse" && !!e.target.closest(".stage");
+  ptr.nx = (e.clientX - r.left) / r.width * 2 - 1; ptr.ny = 1 - (e.clientY - r.top) / r.height * 2;
+});
+pin.addEventListener("pointerleave", () => { ptr.nx = ptr.ny = 0; ptr.mouse = false; });
+stage.addEventListener("pointerdown", e => {
+  ptr.moved = 0; ptr.lx = e.clientX; ptr.ly = e.clientY;
+  if (e.pointerType === "mouse" && e.button === 0) { ptr.down = true; stage.classList.add("down"); }
+});
+addEventListener("pointermove", e => {
+  if (!ptr.down) return;
+  const dx = e.clientX - ptr.lx, dy = e.clientY - ptr.ly;
+  ptr.moved += Math.abs(dx) + Math.abs(dy); ptr.lx = e.clientX; ptr.ly = e.clientY;
+  if (ptr.moved > 5 && openAt < 0) scrollBy({ top: -(dy * 2.2 + dx * 1.4), behavior: "instant" });
+});
+addEventListener("pointerup", () => { ptr.down = false; stage.classList.remove("down"); });
+stage.addEventListener("click", e => {
+  if (ptr.moved > 5 || openAt >= 0 || !rig) return;
+  const i = rig.pick(e.clientX, e.clientY);
+  if (i >= 0) openCase(i);
+});
+
+/* ── the 3D spiral ── */
+async function start3D() {
+  const THREE = await import("three");
+  THREE.ColorManagement.enabled = false;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  stage.appendChild(renderer.domElement);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, .05, 120);
+  const stageColor = new THREE.Color(0x0b0809), accent = new THREE.Color(DATA[0].dot), accentTo = new THREE.Color();
+  const core = new THREE.Vector3(), coreScreen = new THREE.Vector3();
+
+  const bg = new THREE.ShaderMaterial({
+    depthTest: false, depthWrite: false,
+    uniforms: { uRes: { value: new THREE.Vector2() }, uCore: { value: new THREE.Vector2() }, uStage: { value: stageColor }, uAccent: { value: accent },
+      uSpin: { value: 0 }, uTravel: { value: 0 }, uOpen: { value: 0 }, uTime: { value: 0 }, uLight: { value: 0 } },
+    vertexShader: "void main(){gl_Position=vec4(position.xy,0.,1.);}",
+    fragmentShader: `uniform vec2 uRes,uCore;uniform vec3 uStage,uAccent;uniform float uSpin,uTravel,uOpen,uTime,uLight;
+    float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+    void main(){
+      vec2 uv=gl_FragCoord.xy/uRes, p=(gl_FragCoord.xy-uCore)/uRes.y;
+      float r=length(p), a=atan(p.y,p.x);
+      float vig=1.-smoothstep(.15,1.3,length((uv-.5)*vec2(uRes.x/uRes.y,1.)));
+      float rays=pow((.5+.5*sin(9.*a+2.*uSpin))*(.5+.5*sin(23.*a-3.*uSpin+1.7)),3.)*exp(-2.4*r)*smoothstep(0.,.14,r);
+      float rings=pow(1.-abs(fract(log(r+.001)*2.4-uTravel)-.5)*2.,22.)*smoothstep(.06,.35,r)*exp(-1.1*r);
+      float halo=exp(-5.2*r), core=exp(-260.*r*r);
+      vec3 tint=mix(vec3(1.,.96,.95),uAccent,.5), c;
+      if(uLight<.5){
+        c=uStage*mix(.5,1.,vig)+tint*(halo*.26+rays*.15)+vec3(rings*.04)+vec3(1.,.97,.96)*core*.72;
+        c*=1.-uOpen*.6;
+      }else{
+        c=uStage*mix(.9,1.,vig);
+        c=mix(c,mix(vec3(1.),uAccent,.2),halo*.3);
+        c+=vec3(rays*.09+core*.3)-vec3(.025*rings);
+        c=mix(c,vec3(.955,.94,.91),uOpen*.55);
+      }
+      c+=(hash(gl_FragCoord.xy+fract(uTime)*97.)-.5)*mix(.04,.028,uLight);
+      gl_FragColor=vec4(c,1.);
+    }`
+  });
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bg);
+  back.frustumCulled = false; back.renderOrder = -10; scene.add(back);
+
+  const cardVS = `varying vec2 vUv;varying vec3 vN,vW;
+    void main(){vUv=uv;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
+  const cardFS = `uniform sampler2D uMap;uniform vec3 uColor,uStage,uCore,uLit;uniform float uAlpha,uFog,uHover,uGlint;
+    varying vec2 vUv;varying vec3 vN,vW;
+    void main(){
+      vec2 q=abs((vUv-.5)*vec2(2.5,1.5625))-vec2(1.25,.78125)+.085;
+      float d=length(max(q,0.))+min(max(q.x,q.y),0.)-.085;
+      float cov=1.-smoothstep(-fwidth(d)*1.2,0.,d);
+      if(cov<.002) discard;
+      vec3 n=normalize(vN)*(gl_FrontFacing?1.:-1.), v=normalize(cameraPosition-vW);
+      vec3 col=gl_FrontFacing?texture2D(uMap,vUv).rgb:uColor*.58;
+      float facing=clamp(dot(n,v),0.,1.);
+      col*=.84+.16*facing;
+      float lam=max(dot(n,normalize(uCore-vW)),0.), edge=smoothstep(-.05,0.,d), fres=pow(1.-facing,3.);
+      col+=uLit*(edge*.3+fres*.22)*(.35+lam);
+      float g=vUv.x*.85+vUv.y*.4-uGlint;
+      if(uGlint>-.4&&uGlint<1.6) col+=uLit*.2*exp(-60.*g*g);
+      col+=uHover*.035;
+      gl_FragColor=vec4(mix(col,uStage,uFog),cov*uAlpha);
+    }`;
+  const lit = new THREE.Vector3(1, .96, .95);
+  const cards = DATA.map((d, i) => {
+    const tex = new THREE.CanvasTexture(canvases[i]);
+    tex.colorSpace = THREE.NoColorSpace;
+    tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const geo = new THREE.PlaneGeometry(2.5, 1.5625, 40, 1);
+    const mat = new THREE.ShaderMaterial({ side: THREE.DoubleSide, transparent: true, vertexShader: cardVS, fragmentShader: cardFS,
+      uniforms: { uMap: { value: tex }, uColor: { value: new THREE.Color(d.color) }, uStage: { value: stageColor }, uCore: { value: core }, uLit: { value: lit },
+        uAlpha: { value: 0 }, uFog: { value: 0 }, uHover: { value: 0 }, uGlint: { value: -1 } } });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.userData.i = i; scene.add(mesh);
+    return { mesh, mat, tex, geo, baseX: Float32Array.from({ length: geo.attributes.position.count }, (_, k) => geo.attributes.position.getX(k)),
+      k: -1, hover: 0, op: 0, tween: null, sign: 1 };
+  });
+  DATA.forEach((d, i) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => { drawArt(canvases[i], d, img); cards[i].tex.needsUpdate = true; };
+    img.src = d.img;
+  });
+
+  function bend(c, k) {
+    if (Math.abs(k - c.k) < .002) return;
+    c.k = k;
+    const pos = c.geo.attributes.position, nor = c.geo.attributes.normal;
+    for (let v = 0; v < pos.count; v++) {
+      const x = c.baseX[v], flat = k < 1e-4;
+      pos.setX(v, flat ? x : Math.sin(x * k) / k);
+      pos.setZ(v, flat ? 0 : (1 - Math.cos(x * k)) / k);
+      nor.setXYZ(v, flat ? 0 : -Math.sin(x * k), 0, flat ? 1 : Math.cos(x * k));
+    }
+    pos.needsUpdate = nor.needsUpdate = true;
+  }
+
+  let rigv, W = 1, H = 1;
+  function resize() {
+    W = stage.clientWidth || 1; H = stage.clientHeight || 1;
+    renderer.setSize(W, H, false);
+    const tall = W / H < .85;
+    rigv = tall ? { ax: .65, ay: -.75, r: 2.45, step: .82, dz: 1.4, z0: -6.4, tilt: .95, t0: 1.95, dir: -1, fov: 64 }
+      : { ax: 1.6, ay: -.45, r: 2.8, step: .8, dz: 1.35, z0: -5.4, tilt: .86, t0: 2.75, dir: -1, fov: 50 };
+    camera.fov = rigv.fov; camera.aspect = W / H; camera.updateProjectionMatrix();
+    core.set(rigv.ax, rigv.ay, rigv.z0 - rigv.dz * 12);
+    renderer.getDrawingBufferSize(bg.uniforms.uRes.value);
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+
+  let disp = reduced ? progress() : -5.5, warp = 0, openAmount = 0, time = 0, drift = 0, last = 0, hovered = -1;
+  const look = { x: 0, y: 0 };
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const n = new THREE.Vector3(), up = new THREE.Vector3(), right = new THREE.Vector3(), basis = new THREE.Matrix4(),
+    q = new THREE.Quaternion(), target = new THREE.Vector3(), tq = new THREE.Quaternion(), eul = new THREE.Euler(), roll = new THREE.Quaternion(), axis = new THREE.Vector3(), toward = new THREE.Vector3();
+
+  function pickAt(x, y) {
+    const r = renderer.domElement.getBoundingClientRect();
+    ndc.set((x - r.left) / r.width * 2 - 1, 1 - (y - r.top) / r.height * 2);
+    ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObjects(cards.filter(c => c.mesh.visible && c.mat.uniforms.uAlpha.value > .35).map(c => c.mesh), false)[0];
+    return hit ? hit.object.userData.i : -1;
+  }
+
+  function frame(now) {
+    const dt = Math.min(.05, last ? (now - last) / 1000 : .016);
+    last = now; time += dt;
+    const ease = (v, to, rate) => v + (to - v) * (1 - Math.exp(-rate * dt));
+    const before = disp;
+    disp = ease(disp, progress(), reduced ? 40 : 6);
+    const vel = (disp - before) / dt;
+    warp = reduced ? 0 : ease(warp, clamp(Math.abs(vel) * .32, 0, 1.3), 5);
+    openAmount = ease(openAmount, openAt >= 0 ? 1 : 0, 5);
+    if (!reduced) drift += dt * (1 - openAmount * .7);
+    /* a slow sway, bounded so the front card stays on the left */
+    const spin = reduced ? 0 : Math.sin(drift * .22) * .11;
+    look.x = ease(look.x, reduced ? 0 : ptr.nx, 3); look.y = ease(look.y, reduced ? 0 : ptr.ny, 3);
+    camera.rotation.set(look.y * .035, -look.x * .05, 0);
+    camera.updateMatrixWorld();
+
+    const front = ((Math.round(disp) % N) + N) % N;
+    accentTo.set(DATA[openAt >= 0 ? openAt : front].dot);
+    accent.lerp(accentTo, 1 - Math.exp(-3 * dt));
+    setCurrent(openAt >= 0 ? openAt : Math.round(clamp(disp, 0, N - 1)));
+    bar.parentNode.style.setProperty("--fill", clamp(disp / (N - 1), 0, 1));
+
+    hovered = openAt < 0 && ptr.mouse && !ptr.down ? pickAt(ptr.x, ptr.y) : -1;
+    stage.classList.toggle("over", hovered >= 0);
+
+    const sr = slot.getBoundingClientRect(), cr = renderer.domElement.getBoundingClientRect();
+    const tan = Math.tan(camera.fov * Math.PI / 360);
+    cards.forEach((c, j) => {
+      let X = ((j - disp) % N + N) % N;
+      if (X > 11.5) X -= N;
+      if (c.tween) {
+        const t = clamp((time - c.tween.t0) / c.tween.dur, 0, 1);
+        const e = c.tween.to ? (t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2) : 1 - (1 - t) ** 4;
+        c.op = c.tween.from + (c.tween.to - c.tween.from) * e;
+        if (t >= 1) c.tween = null;
+      }
+      const op = c.op;
+      const was = c.hover;
+      c.hover = ease(c.hover, hovered === j ? 1 : 0, 9);
+      const h = c.hover, u = c.mat.uniforms;
+      if (hovered === j && was < .06 && !reduced) u.uGlint.value = -.4;
+      if (u.uGlint.value > -1 && u.uGlint.value < 1.6) u.uGlint.value += 2.2 * dt;
+
+      const ang = rigv.t0 + rigv.dir * X * rigv.step * (1 - warp * .06) + spin, cos = Math.cos(ang), sin = Math.sin(ang);
+      const m = c.mesh;
+      m.position.set(rigv.ax + rigv.r * cos - cos * .32 * h, rigv.ay + rigv.r * sin - sin * .32 * h, rigv.z0 - X * rigv.dz * (1 + warp * .2) + .3 * h);
+      n.set(-cos, -sin, rigv.tilt * (1 + h * .35)).normalize();
+      up.set(-n.x * n.y, 1 - n.y * n.y, -n.z * n.y).normalize();
+      right.crossVectors(up, n);
+      m.quaternion.setFromRotationMatrix(basis.makeBasis(right, up, n));
+      m.scale.setScalar(1 + .035 * h);
+
+      if (op > .0005) {
+        const F = Math.max(40, Math.min(sr.width, sr.height * 1.6)), D = 2.5 * H / (2 * F * tan);
+        const sx = (sr.left + sr.width / 2 - cr.left) / W * 2 - 1, sy = 1 - (sr.top + sr.height / 2 - cr.top) / H * 2;
+        target.set(sx * D * tan * camera.aspect, sy * D * tan, -D).applyMatrix4(camera.matrixWorld);
+        tq.copy(camera.quaternion).multiply(q.setFromEuler(eul.set(reduced ? 0 : ptr.ny * .1, reduced ? 0 : -ptr.nx * .14, 0)));
+        if (reduced) { m.position.copy(target); m.quaternion.copy(tq); m.scale.setScalar(1); }
+        else {
+          const arc = Math.sin(Math.PI * op);
+          m.position.lerp(target, op).addScaledVector(toward.set(0, 0, 1).applyQuaternion(camera.quaternion), arc * .7);
+          m.quaternion.slerp(tq, op);
+          m.quaternion.premultiply(roll.setFromAxisAngle(axis.set(0, 0, 1).applyQuaternion(camera.quaternion), arc * .22 * c.sign));
+          m.scale.setScalar(1 + (m.scale.x - 1) * (1 - op));
+        }
+      }
+      bend(c, .42 * (1 + warp * .9) * (1 - h * .25) * (1 - smooth(.12, .85, op)));
+
+      const far = smooth(1.5, 11, X), fade = smooth(-.95, -.25, X) * (1 - far * .9) * (1 - smooth(9.5, 11.3, X));
+      const dim = 1 - openAmount * (1 - op) * .6;
+      const alpha = (fade + (1 - fade) * op) * dim;
+      u.uAlpha.value = alpha;
+      u.uFog.value = Math.min(1, far * .35 * (1 - op) + openAmount * (1 - op) * .6);
+      u.uHover.value = h;
+      m.visible = alpha > .002;
+      c.mat.depthTest = op <= .02;
+      m.renderOrder = op > .02 ? 10 + op : 0;
+    });
+
+    coreScreen.copy(core).project(camera);
+    const ub = bg.uniforms;
+    ub.uCore.value.set((coreScreen.x + 1) / 2 * ub.uRes.value.x, (coreScreen.y + 1) / 2 * ub.uRes.value.y);
+    ub.uSpin.value = drift * .06 + disp * .075;
+    ub.uTravel.value = disp * .5 + (reduced ? 0 : time * .04);
+    ub.uOpen.value = openAmount;
+    ub.uTime.value = reduced ? 0 : time;
+    renderer.render(scene, camera);
+
+    fx += (ptr.x - fx) * .22; fy += (ptr.y - fy) * .22;
+    follow.style.transform = `translate3d(${fx}px,${fy}px,0)`;
+    follow.classList.toggle("on", hovered >= 0);
+    if (hovered >= 0) { $("i", follow).style.background = DATA[hovered].dot; $("b", follow).textContent = DATA[hovered].brand; }
+  }
+
+  let seen = true;
+  const run = () => { const on = seen && !document.hidden; last = 0; renderer.setAnimationLoop(on ? frame : null); };
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; run(); }).observe(stage);
+  document.addEventListener("visibilitychange", run);
+  run();
+
+  rig = {
+    pick: pickAt,
+    fly(from, to) {
+      [[from, 0], [to, 1]].forEach(([i, goal]) => {
+        if (i < 0 || (from === to && goal === 0)) return;
+        const c = cards[i];
+        if (goal) c.sign = Math.random() < .5 ? -1 : 1;
+        c.tween = { from: c.op, to: goal, t0: time, dur: reduced ? .32 : goal ? .95 : .85 };
+      });
+    },
+    theme() {
+      stageColor.set(light ? 0xf5f0e8 : 0x0b0809);
+      renderer.setClearColor(stageColor);
+      bg.uniforms.uLight.value = light ? 1 : 0;
+      lit.set(1, light ? 1 : .96, light ? 1 : .95);
+    }
+  };
+  rig.theme();
+}
+
+/* ── boot ── */
+try { setTheme(localStorage.getItem("rw-theme") === "light" ? "light" : "dark"); } catch { setTheme("dark"); }
+await Promise.race([
+  Promise.all([document.fonts.load('900 100px "Big Shoulders Display"'), document.fonts.load('400 16px Barlow')]).catch(() => {}),
+  new Promise(r => setTimeout(r, 2500))
+]);
+DATA.forEach((d, i) => drawArt(canvases[i], d, null));
+start3D().catch(err => {
+  console.warn("3D unavailable", err);
+  stage.innerHTML = '<div class="flat"></div>';
+  stage.style.cursor = "auto";
+  DATA.forEach((d, i) => {
+    const b = add(stage.firstChild, "button", "");
+    b.setAttribute("aria-label", d.brand);
+    b.appendChild(canvases[i]);
+    b.onclick = () => openCase(i);
+    const img = new Image(); img.crossOrigin = "anonymous"; img.onload = () => drawArt(canvases[i], d, img); img.src = d.img;
+  });
+  addEventListener("scroll", () => setCurrent(Math.round(progress())), { passive: true });
+});
+</script>
+</body>
+</html>

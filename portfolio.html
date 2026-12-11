@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="icon" type="image/png" href="favicon.png"/>
+<link rel="apple-touch-icon" href="favicon.png"/>
+<title>Portfolio — Websites We've Built | Forth Worth Studios</title>
+<meta name="description" content="The Forth Worth Studios portfolio: custom-coded websites, storefronts and platforms for Turiya, Street Error, Onlyreesh, Resentening and Chanakya FIC."/>
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<link rel="canonical" href="https://forthworthstudios.space/portfolio"/>
+<meta name="theme-color" content="#050508"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Forth Worth Studios"/>
+<meta property="og:title" content="Portfolio — Forth Worth Studios"/>
+<meta property="og:description" content="Every brand has a story. Let yours be felt. The websites we've built."/>
+<meta property="og:url" content="https://forthworthstudios.space/portfolio"/>
+<meta property="og:image" content="https://forthworthstudios.space/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://forthworthstudios.space/og-image.png"/>
+<!-- fonts are self-hosted in style.css; preload only the two that paint first -->
+<link rel="preload" as="font" type="font/woff2" href="fonts/BigShouldersDisplay-900-normal-latin.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="fonts/Barlow-400-normal-latin.woff2" crossorigin/>
+<link rel="stylesheet" href="style.css"/>
+<style>
+  /* ── RIBBON HERO ── */
+  #pf-track{height:800vh;position:relative;}
+  .pf-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--black);}
+  .pf-glow{position:absolute;left:0;right:0;top:0;height:60%;
+    background:radial-gradient(70% 100% at 50% 0%,rgba(204,42,30,.28),rgba(204,42,30,0) 70%);}
+  .pf-cross{position:absolute;left:32px;right:32px;top:22%;height:1px;background:var(--line);}
+  .pf-cross i{position:absolute;left:50%;top:-.62em;transform:translateX(-50%);padding:0 .4em;
+    font:400 14px 'DM Mono',monospace;color:var(--red);background:var(--black);line-height:1.2;}
+  .pf-title{font-family:'Big Shoulders Display',sans-serif;font-weight:900;text-transform:uppercase;
+    font-size:clamp(3.4rem,11vw,12rem);line-height:.9;}
+  .pf-line{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;will-change:transform;}
+  #pf-l1{bottom:50%;}
+  #pf-l2{top:50%;color:var(--red);}
+  .pf-cap{position:absolute;left:0;right:0;top:calc(50% + clamp(3.4rem,11vw,12rem));text-align:center;padding:0 20px;
+    font:400 var(--label) 'DM Mono',monospace;letter-spacing:.42em;text-transform:uppercase;color:var(--white);}
+  #pf-gl{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  .pf-rule{position:absolute;left:3.5vw;right:3.5vw;top:50%;height:1px;background:var(--red);transform-origin:left;transform:scaleX(0);}
+  .pf-bot{position:absolute;left:32px;right:32px;bottom:26px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:end;pointer-events:none;
+    font:400 var(--label-sm) 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+  .pf-bot p{max-width:24em;line-height:1.6;color:var(--white);}
+  .pf-bot s{text-decoration:none;color:var(--red);margin:0 .8em;}
+  .pf-bot .pf-scroll{justify-self:end;display:flex;gap:12px;align-items:center;}
+  .pf-bot .pf-scroll::after{content:'';width:26px;height:1px;background:var(--red);}
+  .pf-name{position:absolute;left:0;top:0;padding:8px 14px;background:var(--red);color:var(--black);pointer-events:none;opacity:0;
+    transition:opacity var(--t1);white-space:nowrap;font:400 var(--label-sm) 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;}
+  @media(max-width:820px){
+    .pf-bot{left:18px;right:18px;bottom:18px;grid-template-columns:1fr auto;}
+    .pf-bot .pf-mid{display:none;}
+    .f-links{flex-wrap:wrap;justify-content:center;}   /* otherwise the footer is wider than a phone */
+  }
+  /* no WebGL, no three.js, or the visitor prefers less motion: a still headline */
+  .pf-static #pf-track{height:auto;}
+  .pf-static .pf-stage{position:relative;height:80vh;min-height:480px;}
+  .pf-static #pf-gl,.pf-static .pf-rule,.pf-static .pf-scroll,.pf-static .pf-name{display:none;}
+
+  /* ── PROJECT LIST ── */
+  .pf-list{padding-top:110px;padding-bottom:40px;}
+  .pf-head{margin-bottom:60px;}
+  .pf-head h2,.pf-item h3{font-family:'Big Shoulders Display',sans-serif;font-weight:900;text-transform:uppercase;line-height:.95;}
+  .pf-head h2{font-size:clamp(2.4rem,7vw,5rem);}
+  .pf-head .red,.pf-item h3 span{color:var(--red);}
+  .pf-item{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center;padding:52px 0;border-top:1px solid var(--line);}
+  .pf-item:nth-of-type(even) .pf-shot{order:2;}
+  .pf-shot{display:block;overflow:hidden;border:1px solid var(--line);aspect-ratio:1100/688;transition:border-color var(--t2),box-shadow var(--t2);}
+  .pf-shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--t3) var(--e);}
+  .pf-shot:hover{border-color:var(--red);box-shadow:0 0 44px rgba(204,42,30,.32);}
+  .pf-shot:hover img{transform:scale(1.04);}
+  .pf-meta{font:400 var(--label-sm) 'DM Mono',monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--quiet);margin-bottom:16px;}
+  .pf-item h3{font-size:clamp(2rem,4.4vw,3.6rem);margin-bottom:16px;}
+  .pf-item .pf-desc{font-weight:300;line-height:1.7;color:var(--muted);margin-bottom:26px;}
+  .pf-links{display:flex;flex-wrap:wrap;gap:12px;}
+  @media(max-width:820px){
+    .pf-list{padding-top:70px;}
+    .pf-item{grid-template-columns:1fr;gap:24px;padding:40px 0;}
+    .pf-item:nth-of-type(even) .pf-shot{order:0;}
+  }
+</style>
+</head>
+<body>
+
+<a href="#projects" class="skip">Skip to content</a>
+
+<div id="loader"><div class="lname">Forth<span style="color:#000">.</span>Worth</div><video src="loader.mp4" muted playsinline autoplay loop></video><div class="lz">Loading</div></div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo" aria-label="Forth Worth Studios — Home"><img src="logo.png" alt="Forth Worth Studios" width="383" height="204"/></a>
+  <div class="nav-links">
+    <a href="work.html">Work</a>
+    <a href="services.html">Services</a>
+    <a href="why-forthworth.html">Why ForthWorth</a>
+    <a href="about.html">About</a>
+    <a href="demo-portal.html">Demo</a>
+    <a href="blog.html">Journal</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <a href="contact.html" class="nav-cta">Let's Build</a>
+  <button class="nav-burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="work.html">Work</a><a href="services.html">Services</a><a href="why-forthworth.html">Why ForthWorth</a><a href="about.html">About</a><a href="demo-portal.html">Demo</a><a href="blog.html">Journal</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<main id="main">
+
+<div id="pf-track">
+  <div class="pf-stage" id="pf-stage">
+    <div class="pf-glow" id="pf-glow"></div>
+    <div class="pf-cross" id="pf-cross"><i>+</i></div>
+    <h1 class="pf-title" aria-label="Every brand has a story.">
+      <span class="pf-line" id="pf-l1" aria-hidden="true">Every Brand</span>
+      <span class="pf-line" id="pf-l2" aria-hidden="true">Has A Story.</span>
+    </h1>
+    <p class="pf-cap" id="pf-cap">Let yours be felt.</p>
+    <div class="pf-rule" id="pf-rule"></div>
+    <canvas id="pf-gl" aria-hidden="true"></canvas>
+    <div class="pf-bot">
+      <p>We build what others can't imagine.</p>
+      <div class="pf-mid">Websites<s>/</s>Storefronts<s>/</s>Platforms<s>/</s>Portfolios</div>
+      <div class="pf-scroll">Scroll</div>
+    </div>
+    <div class="pf-name" id="pf-name"></div>
+  </div>
+</div>
+
+<!-- ══ PROJECTS ══
+     The single list of work. The ribbon above is built from these entries, so to
+     add a project, copy one <article>. The first six also land in the grid.
+     For a moving card, add data-video="file.mp4" to the <article>. -->
+<section class="wrap pf-list" id="projects">
+  <header class="pf-head">
+    <div class="eyebrow">Selected Work</div>
+    <h2>Brands We've <span class="red">Built.</span></h2>
+  </header>
+
+  <article class="pf-item" data-name="StillWild" data-url="samples/stillwild/">
+    <a class="pf-shot" href="samples/stillwild/" target="_blank" rel="noopener noreferrer">
+      <img src="shot-stillwild.jpg" alt="StillWild, a wildlife archive concept" width="1100" height="688" loading="lazy"/></a>
+    <div>
+      <div class="pf-meta">01 · Concept ’26</div>
+      <h3>StillWild<span>.</span></h3>
+      <p class="pf-desc">A studio concept for a wildlife photography archive: twenty-one frames on a 3D spiral you can drag, scroll into and open.</p>
+      <div class="pf-links">
+        <a class="btn btn-red" href="samples/stillwild/" target="_blank" rel="noopener noreferrer">Visit Site ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="pf-item" data-name="FWS Runway" data-url="samples/runway/">
+    <a class="pf-shot" href="samples/runway/" target="_blank" rel="noopener noreferrer">
+      <img src="shot-runway.jpg" alt="FWS Runway, a shoppable lookbook concept" width="1100" height="688" loading="lazy"/></a>
+    <div>
+      <div class="pf-meta">02 · Concept ’26</div>
+      <h3>Runway<span>.</span></h3>
+      <p class="pf-desc">A shoppable lookbook concept: six full-length looks on a turning 3D ring, with product pins, size pickers and a one-tap full-look bundle.</p>
+      <div class="pf-links">
+        <a class="btn btn-red" href="samples/runway/" target="_blank" rel="noopener noreferrer">Visit Site ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="pf-item" data-name="Crimson Arbor" data-url="samples/crimson-arbor/">
+    <a class="pf-shot" href="samples/crimson-arbor/" target="_blank" rel="noopener noreferrer">
+      <img src="shot-crimson-arbor.jpg" alt="Crimson Arbor, a winery hero concept" width="1100" height="688" loading="lazy"/></a>
+    <div>
+      <div class="pf-meta">03 · Concept ’26</div>
+      <h3>Crimson Arbor<span>.</span></h3>
+      <p class="pf-desc">A winery hero concept: a glowing 3D canopy of wisteria you fly through, which bursts into lights when you hover the arrow.</p>
+      <div class="pf-links">
+        <a class="btn btn-red" href="samples/crimson-arbor/" target="_blank" rel="noopener noreferrer">Visit Site ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="pf-item" data-name="Red Lantern" data-url="samples/red-lantern/">
+    <a class="pf-shot" href="samples/red-lantern/" target="_blank" rel="noopener noreferrer">
+      <img src="shot-red-lantern.jpg" alt="Red Lantern, a 3D gallery shop concept" width="1100" height="688" loading="lazy"/></a>
+    <div>
+      <div class="pf-meta">04 · Concept ’26</div>
+      <h3>Red Lantern<span>.</span></h3>
+      <p class="pf-desc">An art-print shop concept you walk through: a curved 3D gallery, a product page for each print and a working bag.</p>
+      <div class="pf-links">
+        <a class="btn btn-red" href="samples/red-lantern/" target="_blank" rel="noopener noreferrer">Visit Site ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="pf-item" data-name="Rouge Moo" data-url="samples/rouge-moo/">
+    <a class="pf-shot" href="samples/rouge-moo/" target="_blank" rel="noopener noreferrer">
+      <img src="shot-rouge-moo.jpg" alt="Rouge Moo, an oat milk brand concept" width="1100" height="688" loading="lazy"/></a>
+    <div>
+      <div class="pf-meta">05 · Concept ’26</div>
+      <h3>Rouge Moo<span>.</span></h3>
+      <p class="pf-desc">An oat milk brand concept: a 3D carton, four flavours on a swinging wheel and a scroll story that ends with a straw.</p>
+      <div class="pf-links">
+        <a class="btn btn-red" href="samples/rouge-moo/" target="_blank" rel="noopener noreferrer">Visit Site ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="pf-item" data-name="Red Sector" data-url="samples/red-sector/">
+    <a class="pf-shot" href="samples/red-sector/" target="_blank" rel="noopener noreferrer">
+      <img src="shot-red-sector.jpg" alt="Red Sector, a motorsport studio portfolio concept" width="1100" height="688" loading="lazy"/></a>
+    <div>
+      <div class="pf-meta">06 · Concept ’26</div>
+      <h3>Red Sector<span>.</span></h3>
+      <p class="pf-desc">A motorsport studio concept: fourteen campaigns on a 3D spiral you scroll through, each opening into its own case study.</p>
+      <div class="pf-links">
+        <a class="btn btn-red" href="samples/red-sector/" target="_blank" rel="noopener noreferrer">Visit Site ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="pf-item" data-name="Portico" data-url="samples/portico/">
+    <a class="pf-shot" href="samples/portico/" target="_blank" rel="noopener noreferrer">
+      <img src="shot-portico.jpg" alt="Portico, an architecture visualisation studio concept" width="1100" height="688" loading="lazy"/></a>
+    <div>
+      <div class="pf-meta">07 · Concept ’26</div>
+      <h3>Portico<span>.</span></h3>
+      <p class="pf-desc">An architecture studio concept: thousands of points of light that reshape from a pavilion into a dome and a column as you scroll.</p>
+      <div class="pf-links">
+        <a class="btn btn-red" href="samples/portico/" target="_blank" rel="noopener noreferrer">Visit Site ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="pf-item" data-name="Iris Calder" data-url="samples/iris/">
+    <a class="pf-shot" href="samples/iris/" target="_blank" rel="noopener noreferrer">
+      <img src="shot-iris.jpg" alt="Iris Calder, a dot portrait concept" width="1100" height="688" loading="lazy"/></a>
+    <div>
+      <div class="pf-meta">08 · Concept ’26</div>
+      <h3>Iris Calder<span>.</span></h3>
+      <p class="pf-desc">A portfolio hero concept: a portrait made of 66,000 points of light that assembles itself and turns to follow your cursor.</p>
+      <div class="pf-links">
+        <a class="btn btn-red" href="samples/iris/" target="_blank" rel="noopener noreferrer">Visit Site ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="pf-item" data-name="Turiya" data-url="https://aboutturiya.xyz">
+    <a class="pf-shot" href="https://aboutturiya.xyz" target="_blank" rel="noopener noreferrer">
+      <img src="shot-turiya.webp" alt="The Turiya website" width="1100" height="688" loading="lazy"/></a>
+    <div>
+      <div class="pf-meta">09 · Clothing ’26</div>
+      <h3>Turiya<span>.</span></h3>
+      <p class="pf-desc">Philosophical streetwear, New Delhi. A gamified rituals system and a product page that reads like art, not a listing.</p>
+      <div class="pf-links">
+        <a class="btn btn-red" href="https://aboutturiya.xyz" target="_blank" rel="noopener noreferrer">Visit Site ↗</a>
+        <a class="btn btn-ghost" href="case-turiya.html">Case Study</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="pf-item" data-name="Street Error" data-url="https://streeterror.shop">
+    <a class="pf-shot" href="https://streeterror.shop" target="_blank" rel="noopener noreferrer">
+      <img src="shot-streeterror.webp" alt="The Street Error storefront" width="1100" height="688" loading="lazy"/></a>
+    <div>
+      <div class="pf-meta">10 · Shopify ’26</div>
+      <h3>Street Error<span>.</span></h3>
+      <p class="pf-desc">A custom Shopify theme with a returns &amp; exchange system, live order verification and COD done properly.</p>
+      <div class="pf-links">
+        <a class="btn btn-red" href="https://streeterror.shop" target="_blank" rel="noopener noreferrer">Visit Site ↗</a>
+        <a class="btn btn-ghost" href="case-streeterror.html">Case Study</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="pf-item" data-name="Onlyreesh" data-url="https://onlyreesh.com">
+    <a class="pf-shot" href="https://onlyreesh.com" target="_blank" rel="noopener noreferrer">
+      <img src="shot-reesh.webp" alt="The Onlyreesh entry gate" width="1100" height="688" loading="lazy"/></a>
+    <div>
+      <div class="pf-meta">11 · Platform ’26</div>
+      <h3>Onlyreesh<span>.</span></h3>
+      <p class="pf-desc">A custom WebGL starfield and immersive gate for the founder of Bollytekk. Atmosphere before a word is read.</p>
+      <div class="pf-links">
+        <a class="btn btn-red" href="https://onlyreesh.com" target="_blank" rel="noopener noreferrer">Visit Site ↗</a>
+        <a class="btn btn-ghost" href="case-onlyreesh.html">Case Study</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="pf-item" data-name="Resentening" data-url="https://resentening.site">
+    <a class="pf-shot" href="https://resentening.site" target="_blank" rel="noopener noreferrer">
+      <img src="shot-resentening.webp" alt="The Resentening portfolio" width="1100" height="688" loading="lazy"/></a>
+    <div>
+      <div class="pf-meta">12 · Portfolio ’26</div>
+      <h3>Resentening<span>.</span></h3>
+      <p class="pf-desc">A gated portfolio — five questions on underground music culture. Answer wrong, you don't get in.</p>
+      <div class="pf-links">
+        <a class="btn btn-red" href="https://resentening.site" target="_blank" rel="noopener noreferrer">Visit Site ↗</a>
+        <a class="btn btn-ghost" href="case-resentening.html">Case Study</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="pf-item" data-name="Chanakya FIC" data-url="https://chanakyafic.in">
+    <a class="pf-shot" href="https://chanakyafic.in" target="_blank" rel="noopener noreferrer">
+      <img src="shot-chanakya.webp" alt="The Chanakya FIC financial media platform" width="1100" height="688" loading="lazy"/></a>
+    <div>
+      <div class="pf-meta">13 · Platform ’26</div>
+      <h3>Chanakya FIC<span>.</span></h3>
+      <p class="pf-desc">A terminal-styled financial media platform for a Delhi University finance cell — eleven publications, a market ticker and its own admin portal.</p>
+      <div class="pf-links">
+        <a class="btn btn-red" href="https://chanakyafic.in" target="_blank" rel="noopener noreferrer">Visit Site ↗</a>
+        <a class="btn btn-ghost" href="case-chanakya.html">Case Study</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="home-cta">
+  <div class="wrap">
+    <h2>Got A Brand Worth <span class="red">Building?</span></h2>
+    <p>Tell us what you're making — the vision, the budget, the references. We respond fast and don't waste your time.</p>
+    <div class="h-cta"><a href="contact.html" class="btn btn-red">Start A Project →</a><a href="services.html" class="btn btn-ghost">Services</a></div>
+  </div>
+</section>
+
+</main>
+
+<div class="wrap">
+  <div class="f-cols">
+    <div class="f-col"><b>What We Build</b>
+      <a href="animated-websites.html">Animated Websites</a>
+      <a href="interactive-websites.html">Interactive &amp; Immersive</a>
+      <a href="custom-web-development.html">Custom Web Development</a>
+      <a href="services.html">AI Agents &amp; Internal Tools</a>
+      <a href="demo-portal.html">Client portal demo</a>
+    </div>
+    <div class="f-col"><b>Who We Build For</b>
+      <a href="fashion-website-design.html">Fashion &amp; Streetwear</a>
+      <a href="portfolio-website-design.html">Portfolios &amp; Creatives</a>
+      <a href="work.html">All Work</a>
+    </div>
+    <div class="f-col"><b>Case Studies</b>
+      <a href="case-turiya.html">Turiya</a>
+      <a href="case-streeterror.html">Street Error</a>
+      <a href="case-onlyreesh.html">Onlyreesh</a>
+      <a href="case-resentening.html">Resentening</a>
+      <a href="case-chanakya.html">Chanakya FIC</a>
+    </div>
+    <div class="f-col"><b>Where We Work</b>
+      <a href="web-design-india.html">India</a>
+      <a href="web-design-delhi.html">Delhi NCR</a>
+      <a href="web-design-dubai.html">Dubai &amp; UAE</a>
+      <a href="web-design-london.html">London &amp; UK</a>
+      <a href="web-design-new-york.html">New York &amp; US</a>
+    </div>
+  </div>
+</div>
+<footer>
+  <div><div class="f-logo">FORTH<span>.</span>WORTH</div><div class="f-tag">We build what others can't imagine.</div></div>
+  <div class="f-right">
+    <div class="f-links"><a href="work.html">Work</a><a href="services.html">Services</a><a href="why-forthworth.html">Why ForthWorth</a><a href="about.html">About</a><a href="demo-portal.html">Demo</a><a href="blog.html">Journal</a><a href="contact.html">Contact</a><a href="https://instagram.com/forthworth.studios" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+    <div class="f-note">© 2026 Forth Worth Studios · Delhi → Worldwide · <a href="privacy.html">Privacy</a></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+
+<!-- Ribbon hero, adapted from the MotionSites "Video Ribbon" prompt. -->
+<script type="module">
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const mix = (a, b, t) => a + (b - a) * t;
+const ease = t => t * t * (3 - 2 * t);
+const out = t => 1 - (1 - t) ** 3;
+const span = (p, a, b) => clamp((p - a) / (b - a));
+const still = () => document.documentElement.classList.add('pf-static');
+
+async function ribbon() {
+  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+  const projects = [...document.querySelectorAll('.pf-item')].map(el => ({
+    title: el.dataset.name, url: el.dataset.url,
+    video: el.dataset.video, image: el.querySelector('img').getAttribute('src'),
+  }));
+
+  /* ---------- renderer ---------- */
+  const canvas = $('pf-gl'), stage = $('pf-stage'), track = $('pf-track');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setClearColor(0, 0);
+  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;   // pass textures through untouched
+  const scene = new THREE.Scene();
+  const FOV = 35, camera = new THREE.PerspectiveCamera(FOV, 1, .1, 100);
+
+  /* ---------- ribbon path ---------- */
+  const SAMPLES = 1200, pathP = [], pathT = [], PH0 = -1.5, PH1 = Math.PI * 2 + 1.35;
+  const pts = [];
+  for (let i = 0; i <= 160; i++) {
+    const t = i / 160, ph = mix(PH0, PH1, t), cs = Math.cos(ph), u = 2 * t - 1;
+    // a shallow arc close to the camera, then long runs far behind it
+    const depth = cs > 0 ? 7.6 + 16.4 * cs ** .9 : 7.6 + 2.2 * cs;
+    const edge = .84 + .5 * span(.14 - t, 0, .14) + .8 * span(t, .84, 1);
+    pts.push(new THREE.Vector3(edge * Math.sin(ph) * depth * .561, .5 * Math.sign(u) * Math.abs(u) ** 1.4 * depth * .63, -depth));
+  }
+  const path = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  path.arcLengthDivisions = 1500;
+  const PATH_L = path.getLength();
+  for (let i = 0; i <= SAMPLES; i++) { pathP.push(path.getPointAt(i / SAMPLES)); pathT.push(path.getTangentAt(i / SAMPLES)); }
+  const at = (s, op, ot) => {
+    const f = clamp(s / PATH_L) * SAMPLES, i = Math.min(SAMPLES - 1, Math.floor(f)), k = f - i;
+    op.lerpVectors(pathP[i], pathP[i + 1], k); ot.lerpVectors(pathT[i], pathT[i + 1], k).normalize();
+  };
+
+  /* ---------- cards ---------- */
+  const CARD_W = 2.1, CARD_H = 1.32, STEP = CARD_W + .03, NX = 28, NY = 3;
+  const vs = `varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+  const fs = `uniform sampler2D map;uniform vec2 cover;uniform float aspect,ready,radius;varying vec2 vUv;
+  void main(){
+    vec2 q=(abs(vUv-.5)-.5)*vec2(aspect,1.)+radius;
+    float d=length(max(q,0.))+min(max(q.x,q.y),0.)-radius;
+    float px=fwidth(d),a=1.-smoothstep(-px,px,d);
+    if(a<.01)discard;
+    vec2 uv=vUv;if(!gl_FrontFacing)uv.x=1.-uv.x;
+    vec3 c=mix(vec3(.075),texture2D(map,(uv-.5)*cover+.5).rgb,ready);
+    float edge=smoothstep(-.012-px,-.012,d);
+    gl_FragColor=vec4(mix(c,vec3(.8,.165,.118),edge*.8),a);
+  }`;
+
+  // one texture per project, shared by every card that shows it
+  const media = projects.map(pr => {
+    const m = {cover:new THREE.Vector2(1, 1), ready:{value:0}, video:null};
+    const fit = (w, h) => {
+      const va = w / h, ca = CARD_W / CARD_H;
+      m.cover.set(va > ca ? ca / va : 1, va > ca ? 1 : va / ca);
+      m.ready.value = 1;
+    };
+    if (pr.video) {
+      const v = Object.assign(document.createElement('video'), {muted:true, loop:true, playsInline:true, preload:'auto', src:pr.video});
+      v.addEventListener('loadeddata', () => fit(v.videoWidth, v.videoHeight));
+      m.video = v; m.tex = new THREE.VideoTexture(v);
+    } else {
+      m.tex = new THREE.TextureLoader().load(pr.image, t => fit(t.image.width, t.image.height));
+    }
+    m.tex.colorSpace = THREE.NoColorSpace; m.tex.minFilter = m.tex.magFilter = THREE.LinearFilter; m.tex.generateMipmaps = false;
+    return m;
+  });
+
+  // the ribbon needs at least eight cards to read as a ribbon, so projects repeat
+  const GRID_N = Math.min(6, projects.length);
+  const cards = Array.from({length:Math.max(8, projects.length)}, (_, i) => {
+    const k = i % projects.length;
+    const geo = new THREE.PlaneGeometry(1, 1, NX, NY);
+    const mat = new THREE.ShaderMaterial({vertexShader:vs, fragmentShader:fs, transparent:true, side:THREE.DoubleSide,
+      uniforms:{map:{value:media[k].tex}, cover:{value:media[k].cover}, aspect:{value:CARD_W / CARD_H}, ready:media[k].ready, radius:{value:.018}}});
+    // ready and cover are shared objects, so every card updates when its media loads
+    const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; scene.add(mesh);
+    return {i, k, geo, mesh, rect:null};
+  });
+
+  /* ---------- layout ---------- */
+  const GZ = 8;
+  let W = 1, H = 1, asp = 1, cols = 3, tanH = .3153;
+  function resize() {
+    W = canvas.clientWidth; H = canvas.clientHeight; asp = W / H;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W, H, false);
+    // portrait screens zoom in, so the ribbon's cards don't shrink to stamps
+    const half = asp < .9 ? .3 : .561;
+    camera.aspect = asp; camera.fov = asp < 16 / 9 ? Math.atan(half / asp) * 360 / Math.PI : FOV; camera.updateProjectionMatrix();
+    tanH = Math.tan(camera.fov * Math.PI / 360);
+    cols = asp < .9 ? 2 : 3;
+  }
+  addEventListener('resize', resize); resize();
+
+  function grid(i) {
+    const vh = 2 * GZ * tanH, vw = vh * asp, rows = Math.ceil(GRID_N / cols);
+    const wide = vw * (cols === 3 ? .78 : .9), gap = wide * .018, ratio = CARD_W / CARD_H;
+    // fit the width, but never grow into the nav or the footer line
+    const cw = Math.min((wide - gap * (cols - 1)) / cols, ((vh * .66 - gap * (rows - 1)) / rows) * ratio), ch = cw / ratio;
+    const r = Math.floor(i / cols), inRow = Math.min(cols, GRID_N - r * cols), c = i % cols;
+    return {
+      x:(c - (inRow - 1) / 2) * (cw + gap), y:((rows - 1) / 2 - r) * (ch + gap), w:cw, h:ch, vw, vh, r, rows,
+      side:inRow > 1 ? (c / (inRow - 1)) * 2 - 1 : 0,
+    };
+  }
+
+  /* ---------- pose ---------- */
+  const op = new THREE.Vector3(), ot = new THREE.Vector3(), up = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), vp = new THREE.Vector3();
+  function poseRibbon(c, head) {
+    const pos = c.geo.attributes.position, centre = head - c.i * STEP;
+    for (let iy = 0; iy <= NY; iy++) for (let ix = 0; ix <= NX; ix++) {
+      at(centre + (ix / NX - .5) * CARD_W, op, ot);
+      up.copy(Y).addScaledVector(ot, -Y.dot(ot)).normalize();
+      vp.copy(op).addScaledVector(up, (.5 - iy / NY) * CARD_H);
+      pos.setXYZ(iy * (NX + 1) + ix, vp.x, vp.y, vp.z);
+    }
+    pos.needsUpdate = true;
+  }
+  function poseGrid(c, q) {
+    const g = grid(c.i), pos = c.geo.attributes.position;
+    const dy = g.r < g.rows / 2 ? 1 : -1;
+    const ox = g.side * g.vw * .74 * (1 - q), oy = dy * g.vh * (g.side === 0 ? .95 : .34) * (1 - q);
+    const tilt = (1 - q) * .22 * (g.side || .5) * dy, cs = Math.cos(tilt), sn = Math.sin(tilt);
+    for (let iy = 0; iy <= NY; iy++) for (let ix = 0; ix <= NX; ix++) {
+      const x = (ix / NX - .5) * g.w, y = (.5 - iy / NY) * g.h;
+      pos.setXYZ(iy * (NX + 1) + ix, g.x + ox + x * cs - y * sn, g.y + oy + x * sn + y * cs, -GZ - (1 - q) * .6 * Math.sin(ix / NX * Math.PI));
+    }
+    pos.needsUpdate = true;
+    c.rect = g;
+  }
+
+  /* ---------- scroll → everything ---------- */
+  let target = 0, p = 0;
+  const readScroll = () => { target = clamp(scrollY / (track.offsetHeight - H)); };
+  addEventListener('scroll', readScroll, {passive:true}); readScroll(); p = target;
+
+  const RIB_A = .1, RIB_B = .63;
+  function render() {
+    // both lines start centred and readable, then part like two passing trains
+    const run = ease(span(p, 0, .5)) * 112;
+    $('pf-l1').style.transform = `translate3d(${run}vw,0,0)`;
+    $('pf-l2').style.transform = `translate3d(${-run}vw,0,0)`;
+    $('pf-cap').style.opacity = 1 - span(p, .16, .3);
+    $('pf-cross').style.opacity = 1 - span(p, 0, .08);
+    stage.querySelector('.pf-scroll').style.opacity = 1 - span(p, .72, .85);
+    $('pf-glow').style.opacity = 1 - .5 * span(p, .1, .5);
+    const g0 = grid(0);
+    $('pf-rule').style.transform = `scaleX(${g0.rows === 2 ? ease(span(p, .76, .9)) : 0})`;
+    const total = PATH_L + cards.length * STEP, head = mix(0, total, span(p, RIB_A, RIB_B));
+    for (const c of cards) {
+      const s = head - c.i * STEP, end = PATH_L - CARD_W;
+      c.rect = null;
+      if (s < end) {
+        c.mesh.visible = s > CARD_W;
+        if (c.mesh.visible) poseRibbon(c, head);
+      } else if (c.i < GRID_N) {
+        // each card flies to its slot the moment it leaves the rail
+        const st = mix(RIB_A, RIB_B, (end + c.i * STEP) / total), q = out(span(p, st, st + .13));
+        c.mesh.visible = q > .001;
+        if (c.mesh.visible) poseGrid(c, q);
+      } else c.mesh.visible = false;
+    }
+    renderer.render(scene, camera);
+  }
+
+  /* ---------- hover and click on the landed grid ---------- */
+  const nameEl = $('pf-name');
+  function hit(e) {
+    if (p <= .84) return null;
+    const box = canvas.getBoundingClientRect();
+    const nx = (e.clientX - box.left) / W - .5, ny = .5 - (e.clientY - box.top) / H;
+    return cards.find(c => c.rect && Math.abs(nx * c.rect.vw - c.rect.x) < c.rect.w / 2 && Math.abs(ny * c.rect.vh - c.rect.y) < c.rect.h / 2) || null;
+  }
+  stage.addEventListener('pointermove', e => {
+    const c = hit(e), box = stage.getBoundingClientRect();
+    nameEl.style.opacity = c ? 1 : 0;
+    stage.style.cursor = c ? 'pointer' : '';
+    if (c) {
+      nameEl.textContent = projects[c.k].title + ' ↗';
+      nameEl.style.transform = `translate(${Math.min(e.clientX - box.left + 14, W - nameEl.offsetWidth - 8)}px,${e.clientY - box.top + 16}px)`;
+    }
+  });
+  stage.addEventListener('click', e => {
+    const c = hit(e);
+    if (c) window.open(projects[c.k].url, '_blank', 'noopener');
+  });
+
+  /* ---------- loop: only while the hero is on screen ---------- */
+  let onScreen = true, raf = 0;
+  function loop() {
+    p += (target - p) * .09;
+    if (Math.abs(target - p) < .00005) p = target;
+    media.forEach((m, k) => {
+      if (!m.video) return;
+      const seen = cards.some(c => c.k === k && c.mesh.visible);
+      if (seen && m.video.paused) m.video.play().catch(() => {});
+      else if (!seen && !m.video.paused) m.video.pause();
+    });
+    render();
+    raf = onScreen ? requestAnimationFrame(loop) : 0;
+  }
+  new IntersectionObserver(([en]) => {
+    onScreen = en.isIntersecting;
+    if (onScreen && !raf) raf = requestAnimationFrame(loop);
+  }).observe(track);
+  loop();
+}
+
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) still();
+else ribbon().catch(err => { console.warn('Ribbon hero unavailable:', err); still(); });
+</script>
+</body>
+</html>

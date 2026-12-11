@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iris Calder · A Forth Worth Studios concept</title>
+<meta name="description" content="A point cloud portrait of a botanist, built from 66,000 dots. Move the light. A concept by Forth Worth Studios.">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url('../../fonts/Barlow-400-normal-latin.woff2') format('woff2')}
+@font-face{font-family:'DM Mono';font-weight:400;font-display:swap;src:url('../../fonts/DMMono-400-normal-latin.woff2') format('woff2')}
+@font-face{font-family:'Fraunces';font-weight:400;font-display:swap;src:url('../../fonts/Fraunces-400-normal-latin.woff2') format('woff2')}
+:root{--night:#0b0809;--paper:#f5f0e8;--muted:#a58b86;--sans:'Barlow',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,Menlo,monospace;--serif:'Fraunces',Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--night)}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.page{position:fixed;inset:0;overflow:hidden;background:var(--night);color:var(--paper);cursor:crosshair;touch-action:none}
+.page[data-phase="ready"]{cursor:none}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;filter:invert(1);opacity:.05;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+.stage{position:absolute;inset:0}.stage canvas{display:block;width:100%;height:100%}
+.loader{position:absolute;inset:0;pointer-events:none;transition:opacity .5s .15s}
+.loader svg{position:absolute;top:50%;left:50%;width:220px;height:220px;translate:-50% -50%;overflow:visible}
+.loader circle{fill:color-mix(in srgb,var(--paper) 18%,transparent);transition:fill .25s,r .25s}
+.loader circle[data-on]{fill:#ff5a45;r:2.2px}
+.count{position:absolute;top:50%;left:50%;translate:-50% -60%;font:34px var(--mono);letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.what{position:absolute;top:50%;left:50%;translate:-50% 26px;font:11px var(--mono);text-transform:uppercase;letter-spacing:.12em;opacity:.5;white-space:nowrap}
+.page[data-phase="ready"] .loader{opacity:0}
+.logo,.name,.tagline,.hint{position:absolute;margin:0;opacity:0;transition:opacity .9s cubic-bezier(.22,1,.36,1),translate .9s cubic-bezier(.22,1,.36,1)}
+.name,.tagline{font:400 clamp(17px,1.6vw,24px)/1.3 var(--sans);letter-spacing:-.01em;top:50%;translate:0 calc(10px - 50%)}
+.name{left:clamp(20px,4vw,64px)}
+.tagline{right:clamp(20px,4vw,64px);color:var(--muted);transition-delay:.12s}
+.logo{font:26px var(--serif);color:var(--paper);text-decoration:none;top:20px;left:clamp(20px,4vw,64px);z-index:2}
+.logo b{color:#cc2a1e;font-weight:400}
+.logo:hover,.logo:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.hint{font:11px var(--mono);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;bottom:22px;left:50%;translate:-50% 10px;transition-delay:.5s}
+.page[data-phase="ready"] .logo{opacity:.9}
+.page[data-phase="ready"] .logo:hover,.page[data-phase="ready"] .logo:focus-visible{opacity:1}
+.page[data-phase="ready"] .name,.page[data-phase="ready"] .tagline{opacity:1;translate:0 -50%}
+.page[data-phase="ready"] .hint{opacity:.45;translate:-50% 0}
+.pill{position:fixed;bottom:20px;left:20px;z-index:7;display:flex;align-items:center;gap:8px;background:#fff;color:#111;font:12px var(--mono);letter-spacing:.04em;padding:8px 12px;border-radius:6px;text-decoration:none;box-shadow:0 0 0 1px #1111111a,0 10px 24px -12px #0006;animation:up .6s cubic-bezier(.22,1,.36,1) 4s both;cursor:pointer}
+.pill img{height:11px;width:auto;filter:brightness(0)}
+@keyframes up{0%{opacity:0;transform:translateY(8px)}}
+@media (max-width:700px){
+  .name,.tagline{font-size:16px;top:72px;translate:0 10px}
+  .page[data-phase="ready"] .name,.page[data-phase="ready"] .tagline{translate:0 0}
+  .hint{bottom:60px}
+}
+@media (max-width:600px){.pill{padding:6px 9px;font-size:11px;bottom:12px;left:auto;right:12px}}
+@media (prefers-reduced-motion:reduce){.loader,.logo,.name,.tagline,.hint{transition:none!important}.pill{animation:none}}
+</style>
+</head>
+<body>
+<main class="page" data-phase="loading">
+  <div class="stage" aria-hidden="true"></div>
+  <div class="loader" role="progressbar" aria-label="Loading the dots" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <svg viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+    <span class="count">000</span>
+    <span class="what">66,000 dots</span>
+  </div>
+  <a class="logo" href="./">Iris<b>.</b></a>
+  <h1 class="name">Iris Calder</h1>
+  <p class="tagline">Coaxes rare things into bloom</p>
+  <p class="hint">Move the light</p>
+  <a class="pill" href="/portfolio"><img src="../../logo.png" alt="">Concept by Forth Worth →</a>
+</main>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+const $ = s => document.querySelector(s);
+const page = $(".page"), stage = $(".stage"), loader = $(".loader"), count = $(".count"), what = $(".what"), ring = loader.querySelector("svg");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MODEL = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261115_071021_742152ba-5554-4270-9dc5-286bcff36a1a.glb";
+const TOTAL = 66000;
+
+/* ── loader ring ── */
+const circles = Array.from({ length: 96 }, (_, i) => {
+  const a = i / 96 * Math.PI * 2 - Math.PI / 2, c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  c.setAttribute("cx", (92 * Math.cos(a)).toFixed(2)); c.setAttribute("cy", (92 * Math.sin(a)).toFixed(2)); c.setAttribute("r", "1.6");
+  ring.appendChild(c); return c;
+});
+function progress(p) {
+  circles.forEach((c, i) => c.toggleAttribute("data-on", i / 96 < p));
+  const n = Math.round(p * 100);
+  count.textContent = String(n).padStart(3, "0");
+  loader.setAttribute("aria-valuenow", n);
+}
+function failed(err) {
+  console.warn(err);
+  count.textContent = "Could not load"; count.style.fontSize = "18px";
+  what.textContent = "Refresh to try again";
+}
+
+async function download() {
+  const res = await fetch(MODEL);
+  if (!res.ok) throw new Error("model " + res.status);
+  const length = +res.headers.get("content-length") || 0, reader = res.body.getReader(), parts = [];
+  let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value); got += value.length;
+    progress(length ? Math.min(.99, got / length) : Math.min(.95, got / 1.5e6));
+  }
+  return new Blob(parts).arrayBuffer();
+}
+
+async function main() {
+  const [THREE, { GLTFLoader }, { MeshSurfaceSampler }] = await Promise.all([
+    import("three"), import("three/addons/loaders/GLTFLoader.js"), import("three/addons/math/MeshSurfaceSampler.js")]);
+  const buffer = await download();
+  const gltf = await new Promise((res, rej) => new GLTFLoader().parse(buffer, "", res, rej));
+  const cloud = build(THREE, MeshSurfaceSampler, gltf);
+  progress(1);
+  if (!reduced) await new Promise(r => setTimeout(r, 380));
+  start(THREE, cloud);
+}
+
+/* ── turn the model into dots ── */
+function build(THREE, MeshSurfaceSampler, gltf) {
+  gltf.scene.updateMatrixWorld(true);
+  let mesh = null;
+  gltf.scene.traverse(o => { if (!mesh && o.isMesh) mesh = o; });
+  /* unpack to plain floats first, in case the file stores quantised integers */
+  const src = mesh.geometry, geo = new THREE.BufferGeometry(), P = src.attributes.position;
+  const floats = new Float32Array(P.count * 3);
+  for (let i = 0; i < P.count; i++) floats.set([P.getX(i), P.getY(i), P.getZ(i)], i * 3);
+  geo.setAttribute("position", new THREE.BufferAttribute(floats, 3));
+  if (src.index) geo.setIndex(src.index.clone());
+  geo.applyMatrix4(mesh.matrixWorld);
+  geo.computeVertexNormals();
+  const sampler = new MeshSurfaceSampler(new THREE.Mesh(geo)).build();
+
+  const M = TOTAL * 5, cp = new Float32Array(M * 3), cn = new Float32Array(M * 3);
+  const v = new THREE.Vector3(), nv = new THREE.Vector3();
+  for (let i = 0; i < M; i++) { sampler.sample(v, nv); cp.set([v.x, v.y, v.z], i * 3); cn.set([nv.x, nv.y, nv.z], i * 3); }
+
+  /* the visor: one curved shape fitted to the face */
+  const GX = 64, GY = 25, height = new Float32Array(GX * GY).fill(-Infinity);
+  for (let i = 0; i < M; i++) {
+    const x = cp[i * 3], y = cp[i * 3 + 1];
+    if (cn[i * 3 + 2] < .2 || x < -.32 || x >= .32 || y < .2 || y >= .45) continue;
+    const k = Math.floor((x + .32) / .01) + GX * Math.floor((y - .2) / .01);
+    if (cp[i * 3 + 2] > height[k]) height[k] = cp[i * 3 + 2];
+  }
+  const face = (x, y) => {
+    const ix = Math.floor((x + .32) / .01), iy = Math.floor((y - .2) / .01);
+    let best = -Infinity;
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
+      const i = ix + a, j = iy + b;
+      if (i >= 0 && i < GX && j >= 0 && j < GY) best = Math.max(best, height[i + GX * j]);
+    }
+    return best;
+  };
+  const W = .215, CLEAR = .028;
+  const top = x => .378 - .022 * (x / W) ** 2;
+  const low = x => .282 + .032 * Math.exp(-((x / .034) ** 2)) + .026 * (x / W) ** 4;
+  let front = -Infinity;
+  for (let x = -.06; x <= .061; x += .01) for (let y = .30; y <= .361; y += .01) front = Math.max(front, face(x, y));
+  front += CLEAR;
+  let wrap = Infinity;
+  for (let x = -W; x <= W + 1e-6; x += .01) {
+    if (Math.abs(x) < .05) continue;
+    let need = -Infinity;
+    for (let y = low(x); y <= top(x); y += .01) need = Math.max(need, face(x, y));
+    if (need > -Infinity) wrap = Math.min(wrap, (front - need - .7 * CLEAR) / (x * x));
+  }
+  if (!Number.isFinite(wrap) || wrap <= 0) wrap = 2.4;
+  if (!Number.isFinite(front)) front = .36;
+
+  const dots = [];   /* [x, y, z, nx, ny, nz, part] */
+  const jit = () => (Math.random() - .5) * .003;
+  const visor = (x, y, part, push = 0, z = front - wrap * x * x) => {
+    const nx = 2 * wrap * x, l = Math.hypot(nx, 1);
+    dots.push([x + jit(), y + jit(), z + push + jit(), nx / l, 0, 1 / l, part]);
+  };
+  const across = () => -W + Math.random() * 2 * W;
+  for (let i = 0; i < 950; i++) { const x = across(); visor(x, top(x) - Math.random() ** 2 * .016, 3, .004); }
+  for (let i = 0; i < 380; i++) { const x = across(); visor(x, low(x), 3, .002); }
+  for (const s of [-1, 1]) for (let i = 0; i < 70; i++) visor(s * W, low(s * W) + Math.random() * (top(s * W) - low(s * W)), 3);
+  for (let i = 0; i < 1500; i++) { const x = across(); visor(x, low(x) + Math.random() * (top(x) - low(x)), 4); }
+  for (const s of [-1, 1]) for (let i = 0; i < 70; i++) { const t = Math.random(); visor(s * (W + .03 * t), top(W) - .008, 3, 0, front - wrap * W * W - .15 * t); }
+
+  /* the sprig keeps extra density; everything else is evened out on a voxel grid */
+  const leaves = [], voxels = new Map();
+  for (let i = 0; i < M; i++) {
+    const x = cp[i * 3], y = cp[i * 3 + 1], z = cp[i * 3 + 2];
+    if (x > .13 && y > .6 && (x - .02) ** 2 + (z + .06) ** 2 > .035) { leaves.push(i); continue; }
+    const key = ((Math.floor(x / .022) + 200) * 400 + Math.floor(y / .022) + 200) * 400 + Math.floor(z / .022) + 200;
+    let list = voxels.get(key);
+    if (!list) voxels.set(key, list = []);
+    list.push(i);
+  }
+  const keptLeaves = Math.min(18000, Math.floor(leaves.length * .6)), need = TOTAL - dots.length - keptLeaves;
+  const lists = [...voxels.values()];
+  let cap = 1;
+  while (cap < 400 && lists.reduce((a, l) => a + Math.min(l.length, cap), 0) < need * 1.8) cap++;
+  const pool = [], spare = [];
+  lists.forEach(l => l.forEach((i, k) => (k < cap ? pool : spare).push(i)));
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  while (pool.length < need) pool.push(spare.length ? spare.pop() : pool[Math.floor(Math.random() * pool.length)]);
+  const take = (i, part) => dots.push([cp[i * 3], cp[i * 3 + 1], cp[i * 3 + 2], cn[i * 3], cn[i * 3 + 1], cn[i * 3 + 2], part]);
+  for (let k = 0; k < keptLeaves; k++) take(leaves[k], 2);
+  for (let k = 0; k < need; k++) take(pool[k], 1);
+
+  /* depth: which dots stand proud, which sit in a crease, which are on thin parts */
+  const R = .03, grid = new Map(), cell = (a, b, c) => ((a + 100) * 200 + b + 100) * 200 + c + 100;
+  for (let i = 0; i < M / 2; i++) {
+    const key = cell(Math.floor(cp[i * 3] / R), Math.floor(cp[i * 3 + 1] / R), Math.floor(cp[i * 3 + 2] / R));
+    let list = grid.get(key);
+    if (!list) grid.set(key, list = []);
+    list.push(i);
+  }
+  /* lay each cell's points side by side in memory: several times faster to walk */
+  const packed = new Float32Array(Math.ceil(M / 2) * 3);
+  let at = 0;
+  grid.forEach((list, key) => {
+    const from = at;
+    for (const q of list) { packed[at++] = cp[q * 3]; packed[at++] = cp[q * 3 + 1]; packed[at++] = cp[q * 3 + 2]; }
+    grid.set(key, [from, at]);
+  });
+  const ridge = new Float32Array(TOTAL), neighbours = new Uint16Array(TOTAL);
+  dots.forEach((d, n) => {
+    if (d[6] > 2) return;
+    const a = Math.floor(d[0] / R), b = Math.floor(d[1] / R), c = Math.floor(d[2] / R);
+    let sx = 0, sy = 0, sz = 0, found = 0;
+    for (let i = a - 1; i <= a + 1; i++) for (let j = b - 1; j <= b + 1; j++) for (let k = c - 1; k <= c + 1; k++) {
+      const list = grid.get(cell(i, j, k));
+      if (!list) continue;
+      for (let q = list[0]; q < list[1]; q += 3) {
+        const dx = packed[q] - d[0], dy = packed[q + 1] - d[1], dz = packed[q + 2] - d[2];
+        if (dx * dx + dy * dy + dz * dz < R * R) { sx += dx; sy += dy; sz += dz; found++; }
+      }
+    }
+    neighbours[n] = found;
+    if (found) ridge[n] = -(sx * d[3] + sy * d[4] + sz * d[5]) / found / R;
+  });
+  const sorted = Float32Array.from(ridge, Math.abs).sort(), p90 = sorted[Math.floor(TOTAL * .9)] || 1;
+  const median = Uint16Array.from(neighbours).sort()[TOTAL >> 1] || 1;
+
+  const pos = new Float32Array(TOTAL * 3), nor = new Float32Array(TOTAL * 3), rand = new Float32Array(TOTAL), shade = new Float32Array(TOTAL * 2), part = new Float32Array(TOTAL);
+  let minX = Infinity, maxX = -Infinity;
+  dots.forEach((d, i) => {
+    pos.set([d[0] * 2.8, d[1] * 2.8 - .68, d[2] * 2.8], i * 3);
+    nor.set([d[3], d[4], d[5]], i * 3);
+    rand[i] = Math.random(); part[i] = d[6];
+    if (d[6] <= 2) shade.set([Math.max(-1, Math.min(1, ridge[i] / p90)), Math.max(0, Math.min(1, 1 - neighbours[i] / (.55 * median)))], i * 2);
+    if (d[6] > 1) { minX = Math.min(minX, d[0] * 2.8); maxX = Math.max(maxX, d[0] * 2.8); }
+  });
+  return { pos, nor, rand, shade, part, minX, maxX };
+}
+
+/* ── the room ── */
+function start(THREE, cloud) {
+  THREE.ColorManagement.enabled = false;
+  const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+  const dpr = Math.min(devicePixelRatio, 2);
+  renderer.setPixelRatio(dpr);
+  renderer.setClearColor(new THREE.Color("#0b0809"));
+  stage.appendChild(renderer.domElement);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, .1, 100), target = new THREE.Vector3(0, -.15, 0);
+  const color = c => ({ value: new THREE.Color(c) });
+  const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
+
+  const u = { uTime: { value: 0 }, uAssemble: { value: reduced ? 1 : 0 }, uSize: { value: 26 * dpr }, uGlint: { value: -9 }, uShine: { value: 99 },
+    uHead: { value: new THREE.Vector2() }, uLight: { value: new THREE.Vector3(-1.4, 1.2, 1.6) }, uRingCenter: { value: target.clone() }, uRingRadius: { value: 1 },
+    uInk: color("#e6cdc6"), uBlue: color("#ff4a36"), uCream: color("#fff6ea") };
+  const geo = new THREE.BufferGeometry();
+  [["position", cloud.pos, 3], ["normal", cloud.nor, 3], ["aRand", cloud.rand, 1], ["aShade", cloud.shade, 2], ["aPart", cloud.part, 1]]
+    .forEach(([n, a, s]) => geo.setAttribute(n, new THREE.BufferAttribute(a, s)));
+  const bust = new THREE.Points(geo, new THREE.ShaderMaterial({ ...additive, uniforms: u,
+    vertexShader: `
+    attribute float aRand, aPart; attribute vec2 aShade;
+    uniform float uTime, uAssemble, uSize, uGlint, uShine, uRingRadius; uniform vec2 uHead; uniform vec3 uLight, uRingCenter;
+    varying float vB, vA, vShine, vGlint, vLens;
+    mat3 rotY(float a){ float c=cos(a), s=sin(a); return mat3(c,0.,-s, 0.,1.,0., s,0.,c); }
+    mat3 rotX(float a){ float c=cos(a), s=sin(a); return mat3(1.,0.,0., 0.,c,s, 0.,-s,c); }
+    void main(){
+      float head = smoothstep(-1.3, -.6, position.y);
+      mat3 R = rotY(uHead.x * (.25 + .75 * head)) * rotX(uHead.y * head);
+      vec3 pivot = vec3(0., -1., 0.), home = pivot + R * (position - pivot), n = normalize(R * normal);
+      home += n * sin(uTime * 1.4 + aRand * 60.) * .006;
+
+      float r2 = fract(sin(aRand * 91.7) * 43758.5453);
+      float t = clamp((uAssemble - aRand * .45) / .55, 0., 1.);
+      float e = t < .5 ? 4. * t * t * t : 1. - pow(-2. * t + 2., 3.) / 2.;
+      float ang = aRand * 6.28318;
+      vec3 from = uRingCenter + vec3(cos(ang), sin(ang), 0.) * uRingRadius * (1. + (r2 - .5) * .06);
+      vec3 p = mix(from, home, e) + vec3(sin(aRand * 40. + uTime * .3), cos(aRand * 31.), .9 + r2 * 1.4) * sin(e * 3.14159) * .45;
+
+      vec3 toLight = uLight - p;
+      float lit = max(dot(n, normalize(toLight)), 0.) / (1. + dot(toLight, toLight) * .32);
+      float key = max(dot(n, normalize(vec3(-.5, .6, .7))), 0.);
+      float facing = normalize(normalMatrix * n).z;
+      float rim = pow(1. - abs(facing), 3.);
+      float b = .3 + key * .22 + lit * 1.5 + rim * .14;
+      b *= mix(.55, 1., smoothstep(-.3, .25, facing));
+      b *= aShade.x > 0. ? 1. + aShade.x * .7 : 1. + aShade.x * .5;
+      b += aShade.y * (.26 + key * .3);
+      if (aPart > 1.5 && aPart < 2.5) b *= .9;
+      if (aPart > 2.5) b *= .78;
+      vLens = aPart > 3.5 ? 1. : 0.;
+      if (vLens > .5) b *= .7;
+      b *= .7 + r2 * .5;
+
+      float glint = aPart > 1.5 ? 1. - smoothstep(0., .09, abs(position.x - uGlint)) : 0.;
+      b += glint * 1.2;
+      float band = home.y - home.x * .5 - uShine;
+      float shine = exp(-band * band * 4.);
+      b += shine * 1.3;
+
+      vB = b; vA = mix(.75, 1., e); vShine = shine; vGlint = glint;
+      vec4 mv = viewMatrix * vec4(p, 1.);
+      gl_Position = projectionMatrix * mv;
+      gl_PointSize = uSize * (.45 + r2 * r2 * 1.3) * (1. + shine * .6) / -mv.z;
+    }`,
+    fragmentShader: `
+    uniform vec3 uInk, uBlue, uCream; varying float vB, vA, vShine, vGlint, vLens;
+    void main(){
+      float r = length(gl_PointCoord - .5);
+      if (r > .5) discard;
+      float a = exp(-16. * r * r) * vA;
+      vec3 ink = mix(uInk, uCream, vShine * .6);
+      ink = mix(ink, uBlue, vLens * .6);
+      ink = mix(ink, uBlue, vGlint * .7);
+      gl_FragColor = vec4(ink * vB * a, 1.);
+    }` }));
+
+  const lightU = { uSize: { value: 240 * dpr }, uOn: { value: reduced ? 1 : 0 } };
+  const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(3), 3));
+  const lamp = new THREE.Points(lg, new THREE.ShaderMaterial({ ...additive, uniforms: lightU,
+    vertexShader: "uniform float uSize,uOn;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=uSize*uOn/-mv.z;}",
+    fragmentShader: "void main(){float r=2.*length(gl_PointCoord-.5);float core=1.-smoothstep(.08,.14,r);float glow=exp(-4.*r)*.45+exp(-12.*r)*.7;gl_FragColor=vec4(vec3(core)+vec3(1.,.42,.34)*glow*max(0.,1.-r),1.);}" }));
+  lamp.position.copy(u.uLight.value);
+
+  const DUST = 900, dp = new Float32Array(DUST * 3), dr = new Float32Array(DUST);
+  for (let i = 0; i < DUST; i++) { dp.set([Math.random() * 18 - 9, Math.random() * 12 - 6, Math.random() * 8 - 6], i * 3); dr[i] = Math.random(); }
+  const dg = new THREE.BufferGeometry(); dg.setAttribute("position", new THREE.BufferAttribute(dp, 3)); dg.setAttribute("aRand", new THREE.BufferAttribute(dr, 1));
+  const dustU = { uTime: u.uTime, uOn: { value: reduced ? 1 : 0 }, uSize: { value: 22 * dpr }, uInk: u.uInk };
+  const dust = new THREE.Points(dg, new THREE.ShaderMaterial({ ...additive, uniforms: dustU,
+    vertexShader: `attribute float aRand;uniform float uTime,uSize,uOn;varying float vB;
+    void main(){vec3 p=position;p.y=mod(p.y+uTime*(.03+aRand*.05)+6.,12.)-6.;p.x+=sin(uTime*.2+aRand*40.)*.15;
+    vec4 mv=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=uSize*(.5+aRand)/-mv.z;vB=(.1+aRand*.18)*uOn;}`,
+    fragmentShader: "uniform vec3 uInk;varying float vB;void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;gl_FragColor=vec4(uInk*vB*exp(-16.*r*r),1.);}" }));
+  [bust, dust, lamp].forEach(o => { o.frustumCulled = false; scene.add(o); });
+
+  function resize() {
+    const w = stage.clientWidth || innerWidth, h = stage.clientHeight || innerHeight, aspect = w / h, tan = Math.tan(15 * Math.PI / 180);
+    renderer.setSize(w, h, false);
+    camera.aspect = aspect; camera.updateProjectionMatrix();
+    const distance = Math.max(2.35 / tan, 1.7 / (tan * aspect));
+    camera.position.set(0, -.15, distance); camera.lookAt(target); camera.updateMatrixWorld();
+    u.uRingRadius.value = 92 * 2 * distance * tan / h;
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+
+  /* pointer */
+  const ndc = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -2.6), goal = new THREE.Vector3(), head = new THREE.Vector2();
+  let active = false, idleTimer = 0;
+  const point = e => {
+    clearTimeout(idleTimer); active = true;
+    ndc.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
+  };
+  addEventListener("pointermove", point); addEventListener("pointerdown", point);
+  const release = e => { if (e.pointerType !== "mouse") idleTimer = setTimeout(() => active = false, 1500); };
+  addEventListener("pointerup", release); addEventListener("pointercancel", release);
+  document.documentElement.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") active = false; });
+
+  let t0 = 0, last = 0, ready = false;
+  renderer.setAnimationLoop(now => {
+    if (!t0) t0 = last = now;
+    const t = (now - t0) / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
+    const k = rate => 1 - Math.exp(-dt * rate);
+    const a = reduced ? 1 : Math.min(1, t / 2.6);
+    u.uAssemble.value = a;
+    u.uTime.value = reduced ? 0 : t;
+    if (!ready && a > .55) { ready = true; page.dataset.phase = "ready"; }
+
+    let hx = 0, hy = 0, rate = 1.5;
+    if (active) {
+      ray.setFromCamera(ndc, camera); ray.ray.intersectPlane(plane, goal);
+      hx = .5 * ndc.x; hy = .18 * ndc.y; rate = 3;
+    } else {
+      goal.set(1.9 * Math.sin(.45 * t), .5 + .8 * Math.cos(.33 * t), 2.6);
+      hx = .35 * Math.sin(.45 * t); hy = .12 * Math.cos(.33 * t);
+    }
+    if (reduced) u.uLight.value.copy(goal);
+    else { u.uLight.value.lerp(goal, k(5)); head.x += (hx - head.x) * k(rate); head.y += (hy - head.y) * k(rate); }
+    u.uHead.value.set(head.x, -head.y);
+    lamp.position.copy(u.uLight.value);
+    if (!reduced) {
+      lightU.uOn.value += (Math.min(1, 1.6 * a) - lightU.uOn.value) * k(4);
+      dustU.uOn.value += (1 - dustU.uOn.value) * k(.8);
+      const s = (t - 2.34) / 2.2;
+      u.uShine.value = s >= 0 && s <= 1 ? 2.8 - (1 - (1 - s) ** 2) * 7.4 : 99;
+      const g = t >= 4.6 ? (t - 4.6) % 4.2 : -1;
+      u.uGlint.value = g >= 0 && g <= .9 ? cloud.minX - .15 + g / .9 * (cloud.maxX - cloud.minX + .3) : -9;
+    }
+    renderer.render(scene, camera);
+  });
+}
+
+main().catch(failed);
+</script>
+</body>
+</html>
