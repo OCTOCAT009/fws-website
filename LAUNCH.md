@@ -62,9 +62,8 @@ free and is worth doing while the site is small.
       modified.
 - [x] `work.html` was retired: the Portfolio page replaced it, and `_redirects` sends
       `/work` there. Consider adding a short intro paragraph to `portfolio.html`.
-- [ ] Per-page OG images — all 25 pages currently share one `og-image.png`.
-- [ ] Rename `110d81a03bf148651239a5576cea13fb_720w.mp4`. Anyone who opens
-      devtools sees an unrenamed download.
+- [x] Per-page share pictures are in `og/` (home keeps `og-image.png`).
+- [x] The hero video is now `hero.mp4`.
 - [ ] Decide on the loader. It still plays on the first visit of a session.
       Cross-document view transitions now handle the between-page flash, which
       was its other job.

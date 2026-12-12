@@ -93,7 +93,9 @@ chrome --headless=new --disable-gpu --hide-scrollbars \
   --screenshot=out.png https://example.com
 ```
 
-Compressed assets have their originals in `_src/`. `work-bg.mp4` is a heavily
-reduced encode (540×960, 15fps) — it looks fine only because CSS renders it at
-`brightness(.32)` behind a vignette. Re-encode from `_src/work-bg-original.mp4`
-if that ever changes.
+Compressed assets have their originals in `_src/`. The Work page and its background
+video were retired when the Portfolio page replaced them; `_src/work-bg-original.mp4`
+is kept only as the unedited master.
+
+Share pictures: `og-image.png` is the home page's. Every other page has its own
+1200×630 picture in `og/<page-name>.jpg` (case studies use their project screenshot).
