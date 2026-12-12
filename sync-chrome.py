@@ -17,7 +17,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 NAV = '''<nav id="nav">
   <a href="index.html" class="nav-logo" aria-label="Forth Worth Studios — Home"><img src="logo.png" alt="Forth Worth Studios" width="383" height="204"/></a>
   <div class="nav-links">
-    <a href="work.html"{A:work}>Work</a>
+    <a href="portfolio.html"{A:portfolio}>Portfolio</a>
     <a href="services.html"{A:services}>Services</a>
     <a href="why-forthworth.html"{A:why-forthworth}>Why ForthWorth</a>
     <a href="about.html"{A:about}>About</a>
@@ -29,14 +29,14 @@ NAV = '''<nav id="nav">
   <button class="nav-burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="work.html">Work</a><a href="services.html">Services</a><a href="why-forthworth.html">Why ForthWorth</a><a href="about.html">About</a><a href="demo-portal.html">Demo</a><a href="blog.html">Journal</a>
+  <a href="portfolio.html">Portfolio</a><a href="services.html">Services</a><a href="why-forthworth.html">Why ForthWorth</a><a href="about.html">About</a><a href="demo-portal.html">Demo</a><a href="blog.html">Journal</a>
   <a href="contact.html">Contact</a>
 </div>'''
 
 FOOTER = '''<footer>
   <div><div class="f-logo">FORTH<span>.</span>WORTH</div><div class="f-tag">We build what others can't imagine.</div></div>
   <div class="f-right">
-    <div class="f-links"><a href="work.html">Work</a><a href="services.html">Services</a><a href="why-forthworth.html">Why ForthWorth</a><a href="about.html">About</a><a href="demo-portal.html">Demo</a><a href="blog.html">Journal</a><a href="contact.html">Contact</a><a href="https://instagram.com/forthworth.studios" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+    <div class="f-links"><a href="portfolio.html">Portfolio</a><a href="services.html">Services</a><a href="why-forthworth.html">Why ForthWorth</a><a href="about.html">About</a><a href="demo-portal.html">Demo</a><a href="blog.html">Journal</a><a href="contact.html">Contact</a><a href="https://instagram.com/forthworth.studios" target="_blank" rel="noopener noreferrer">Instagram</a></div>
     <div class="f-note">© 2026 Forth Worth Studios · Delhi → Worldwide · <a href="privacy.html">Privacy</a></div>
   </div>
 </footer>'''
@@ -56,7 +56,7 @@ FOOTER_COLS = '''<div class="wrap">
     <div class="f-col"><b>Who We Build For</b>
       <a href="fashion-website-design.html">Fashion &amp; Streetwear</a>
       <a href="portfolio-website-design.html">Portfolios &amp; Creatives</a>
-      <a href="work.html">All Work</a>
+      <a href="portfolio.html">Full Portfolio</a>
     </div>
     <div class="f-col"><b>Case Studies</b>
       <a href="case-turiya.html">Turiya</a>
@@ -89,11 +89,11 @@ FOOTER_RE = re.compile(
 def nav_for(page):
     """Fill in class="active" for whichever nav item matches this page."""
     # blog-*.html articles light up Journal; case-*.html and the landing pages
-    # light up Work, since that is where they sit in the site's hierarchy
+    # light up Portfolio, since that is where they sit in the site's hierarchy
     if page.startswith('blog'):
         page = 'blog'
     elif page.startswith('case-'):
-        page = 'work'
+        page = 'portfolio'
     out = NAV
     for m in re.findall(r'\{A:([a-z-]+)\}', NAV):
         out = out.replace('{A:%s}' % m, ' class="active"' if m == page else '')
@@ -115,7 +115,6 @@ def main():
         else:
             print('  !! no nav block found in %s' % f)
 
-        # work.html is a full-bleed page with no footer — that's intentional
         if FOOTER_RE.search(out):
             out = FOOTER_RE.sub(lambda _: FOOTER_COLS + FOOTER, out, count=1)
 

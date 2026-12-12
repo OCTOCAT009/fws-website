@@ -60,9 +60,8 @@ free and is worth doing while the site is small.
 - [ ] `.gitattributes` with `* text=auto eol=lf` — Git currently normalises to
       CRLF on checkout, so the first clone on a Mac will show every text file as
       modified.
-- [ ] `work.html` is **48 words** on a priority-0.9 page. It works as a hub
-      (its cards link to all five case studies) but carries almost no text.
-      Making it scrollable with a real intro would fix that.
+- [x] `work.html` was retired: the Portfolio page replaced it, and `_redirects` sends
+      `/work` there. Consider adding a short intro paragraph to `portfolio.html`.
 - [ ] Per-page OG images — all 25 pages currently share one `og-image.png`.
 - [ ] Rename `110d81a03bf148651239a5576cea13fb_720w.mp4`. Anyone who opens
       devtools sees an unrenamed download.
